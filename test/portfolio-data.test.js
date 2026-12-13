@@ -9,8 +9,10 @@ const collectMediaPaths = (value, found = []) => {
   return found
 }
 
-test('contains seven project case studies and two writing entries', () => {
-  assert.equal(portfolio.projects.length, 7)
+test('contains thirteen project case studies and two writing entries', () => {
+  assert.equal(portfolio.projects.length, 13)
+  assert.ok(portfolio.projects.every(({ group }) => ['client', 'university', 'product'].includes(group)))
+  assert.ok(portfolio.projects.every((project) => project.placeholder || project.cover))
   assert.deepEqual(portfolio.projects.slice(0, 3).map(({ slug }) => slug), ['ims', 'court-avenue', 'casadelentes'])
   assert.equal(portfolio.projects[0].title, 'Inventory Management System')
   assert.equal(portfolio.posts.length, 2)

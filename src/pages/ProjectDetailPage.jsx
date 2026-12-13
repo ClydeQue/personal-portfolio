@@ -69,7 +69,7 @@ function ProjectDetailPage({ slug }) {
             {project.bodySections.map((section) => <section key={section.heading}><h3>{section.heading}</h3><ul className="project-detail-page__points">{section.points.map((point) => <li key={point}>{point}</li>)}</ul></section>)}
             {project.placeholder ? <section className="project-detail-page__gallery"><h3>Project visuals</h3><p>Application screenshots are coming soon.</p></section> : <section className={`project-detail-page__gallery${project.galleryLabel ? ' project-detail-page__gallery--design' : ''}`} aria-labelledby="project-gallery-title">
               <div><p className="page-kicker">{project.galleryLabel ?? 'Screenshots'}</p><h3 id="project-gallery-title">Inside the work</h3></div>
-              <div>{project.gallery.map((image, index) => <ImageWithFallback sources={[image, project.cover]} alt={project.galleryAlt?.[index] ?? `${project.title} screenshot ${index + 1}`} key={image} loading="lazy" />)}</div>
+              <div>{project.gallery.map((image, index) => <a href={image} target="_blank" rel="noreferrer" key={image} aria-label={`Open ${project.galleryAlt?.[index] ?? `${project.title} screenshot ${index + 1}`} full size`}><ImageWithFallback sources={[image, project.cover]} alt={project.galleryAlt?.[index] ?? `${project.title} screenshot ${index + 1}`} loading="lazy" /></a>)}</div>
             </section>}
           </div>
           <aside className="project-detail-page__related" aria-labelledby="related-projects-title">
