@@ -11,7 +11,7 @@ const deepFreeze = (value) => {
 
 const projects = [
   {
-    slug: 'ims', title: 'Inventory Management System', period: '2026–Present', category: 'Business application',
+    slug: 'ims', group: 'client', title: 'Inventory Management System', period: '2026–Present', category: 'Business application',
     company: 'Mi Cosas Suntastic, Zamboanga City', companyUrl: 'https://www.facebook.com/p/Suntastic-Zambo-100063914957141/', logo: '/images/suntastic-logo.webp',
     summary: 'An inventory system for Mi Cosas Suntastic that tracks solar sales, product items, receipt batches, and supplier and customer repayments in one centralized database shared by Admin and Clerk.',
     role: 'Full-stack developer',
@@ -47,10 +47,10 @@ const projects = [
       ] },
     ],
     cover: '/images/ims1.webp', gallery: ['/images/ims1.webp', '/images/ims2.webp', '/images/ims3.webp'],
-    externalLabel: 'Visit Suntastic Zambo', relatedSlugs: ['court-avenue', 'casadelentes'],
+    externalLabel: 'Visit Suntastic Zambo', relatedSlugs: ['suntastic-website', 'court-avenue'],
   },
   {
-    slug: 'court-avenue', title: 'Court Avenue ZC', period: 'Sep 2026', category: 'Client booking platform',
+    slug: 'court-avenue', group: 'client', title: 'Court Avenue ZC', period: 'Sep 2026', category: 'Client booking platform',
     company: 'Court Avenue, Zamboanga City',
     logo: '/images/court-avenue-badge.webp',
     summary: 'A pickleball court booking site for a three-court venue in Zamboanga City, with live open times, GCash receipt uploads, and owner approval.',
@@ -88,7 +88,7 @@ const projects = [
     externalUrl: 'https://courtavenuezc.com', relatedSlugs: ['casadelentes', 'ims'],
   },
   {
-    slug: 'casadelentes', title: 'Casadelentes ZC', period: 'Sep 2026', category: 'Client booking platform',
+    slug: 'casadelentes', group: 'client', title: 'Casadelentes ZC', period: 'Sep 2026', category: 'Client booking platform',
     company: 'Casadelentes ZC, Zamboanga City',
     logo: '/images/casadelentes-mark.webp',
     summary: 'A camera rental site for a Zamboanga City shop, with a catalog of four cameras, date requests, and an owner dashboard.',
@@ -125,7 +125,209 @@ const projects = [
     externalUrl: 'https://casadelenteszc.com', relatedSlugs: ['court-avenue', 'ims'],
   },
   {
-    slug: 'social-development-unit', title: 'Social Development Unit', period: 'Sept–Dec 2025', category: 'Full-stack platform',
+    slug: 'receipt-booth', group: 'client', title: 'The Receipt Photobooth by Lia', period: 'Dec 2026', category: 'Event photobooth app',
+    company: 'The Receipt Photobooth by Lia', logo: '/images/receipt-booth-mark.webp',
+    summary: 'A photobooth that runs on an Android tablet and prints black-and-white photo strips on an 80 mm thermal receipt printer, with an attendant mode for prices, shifts, and sales.',
+    role: 'Freelance developer and interface designer',
+    responsibilities: [
+      'I built the guest flow: tap the cover, pick an option and a strip design, pose for the countdown, then print.',
+      'I built the attendant side on the same tablet, so the owner can start shifts, set prices, and void or reprint a strip.',
+      'I built the admin site, where the owner sees sales by day, exports CSV, and designs the strips.',
+      'I made it work offline, so a weak venue signal never stops a print.',
+    ],
+    technologies: ['JavaScript', 'HTML', 'CSS', 'PWA', 'ESC/POS', 'WebUSB', 'Cloudflare Pages', 'Cloudflare D1', 'Playwright'],
+    bodySections: [
+      { heading: 'The problem', points: [
+        'Lia runs a receipt-style photobooth at events.',
+        'She needed a booth that runs on one tablet and a cheap thermal printer, not a full photobooth rig.',
+        'Every print is money, so each one needs a record.',
+      ] },
+      { heading: 'How a session works', points: [
+        'Guests tap the cover, choose a strip or a grid, and pick a design.',
+        'The camera counts down beside the lens, then shows the shots for review.',
+        'The strip prints line by line, and a QR code opens a colour copy online.',
+      ] },
+      { heading: 'Attendant and admin', points: [
+        'The attendant mode is PIN-locked on the same tablet: shifts, prices, voids, and reprints.',
+        'The admin site shows sales by date range, shifts, overtime, and designs, with CSV export.',
+        'The tablet syncs to the server every few seconds and keeps everything while offline.',
+      ] },
+      { heading: 'Architecture', points: [
+        'Plain HTML, CSS, and ES modules, installed as a PWA. No framework and no bundler.',
+        'Printing goes through WebUSB with raw ESC/POS raster bytes.',
+        'Cloudflare Pages hosts the booth and its server, with D1 for sales and designs.',
+        'A Playwright run covers the whole flow with a fake camera and a fake USB printer.',
+      ] },
+    ],
+    cover: '/images/receipt-booth1.webp', gallery: ['/images/receipt-booth1.webp', '/images/receipt-booth2.webp', '/images/receipt-booth3.webp'],
+    galleryAlt: ['Receipt Photobooth by Lia cover screen', 'Strip printing screen', 'Attendant sales screen'],
+    relatedSlugs: ['court-avenue', 'casadelentes'],
+  },
+  {
+    slug: 'suntastic-website', group: 'client', title: 'Suntastic Zambo Website', period: 'Nov–Dec 2026', category: 'Client website',
+    company: 'Mi Cosas Suntastic, Zamboanga City', logo: '/images/suntastic-logo.webp',
+    summary: 'The public website for Suntastic Zambo, a solar supplier and installer in Zamboanga City, with a product catalog and a board of real installation jobs.',
+    role: 'Freelance web developer and interface designer',
+    responsibilities: [
+      'I designed and built the site: home, products, our work, about, and contact.',
+      'I brought in the real products from the inventory system and the installation posts from their Facebook page.',
+      'I connected the content to a website editor inside the inventory system, so the shop updates it without a code change.',
+    ],
+    technologies: ['Astro', 'Tailwind CSS', 'TypeScript', 'Cloudflare Workers', 'Remotion'],
+    bodySections: [
+      { heading: 'The problem', points: [
+        'Suntastic Zambo sells and installs solar panels, inverters, and batteries.',
+        'Their work only lived on Facebook, so it was hard to show a new customer what they had done.',
+        'Goal: a fast site that shows the products and the real jobs, then sends people to contact the shop.',
+      ] },
+      { heading: 'What is on it', points: [
+        'Product pages built from the real catalog. Prices are on inquiry.',
+        'A projects board with installations, supply jobs, and events, each with real photos.',
+        'A hero reel made from photos of their own rooftop installations.',
+      ] },
+      { heading: 'Architecture', points: [
+        'Astro builds static pages, served from Cloudflare Workers static assets.',
+        'Content is edited in the inventory system, not in this repository.',
+        'Remotion renders the looping hero video.',
+      ] },
+    ],
+    cover: '/images/suntastic-site1.webp', gallery: ['/images/suntastic-site1.webp', '/images/suntastic-site2.webp', '/images/suntastic-site3.webp'],
+    externalUrl: 'https://suntasticzc.com', relatedSlugs: ['ims', 'court-avenue'],
+  },
+  {
+    slug: 'easy-queue', group: 'university', title: 'Easy Queue', period: '2026–Present', category: 'Queue management system',
+    company: 'Ateneo de Zamboanga University', logo: '/images/adzu-logo.webp',
+    notice: 'In development. Not yet released on the school network.',
+    summary: 'A same-day queue system for Ateneo de Zamboanga University offices. Students join the line for a specific window at Finance, Registrar, or Infirmary, and each window runs its own queue.',
+    role: 'Full-stack developer',
+    responsibilities: [
+      'I built the visitor flow: sign in with an email code, pick an office window, and follow the ticket live.',
+      'I built the clerk counter and the office admin views for calling, serving, and managing each line.',
+      'I rebuilt the backend in Go with PostgreSQL as the only source of queue order and ticket state.',
+      'I wrote the checks, browser tests, load benchmark, and release rehearsal for the campus server.',
+    ],
+    technologies: ['Go', 'PostgreSQL', 'React', 'Vite', 'TanStack Query', 'Tailwind CSS', 'Server-sent events', 'Nginx', 'Docker'],
+    bodySections: [
+      { heading: 'The problem', points: [
+        'Students line up in person at Finance, Registrar, and Infirmary windows.',
+        'One long physical line hides which window is free and how long the wait is.',
+        'Goal: every window keeps its own line, and students wait wherever they want.',
+      ] },
+      { heading: 'Who uses it', points: [
+        'Visitor: joins a window\'s line and watches the ticket update live.',
+        'Clerk: calls and serves the next ticket at the counter.',
+        'Office admin and CITS admin: manage windows, staff, and reports.',
+      ] },
+      { heading: 'Architecture', points: [
+        'One Go process owns the API, live updates, and the mail worker.',
+        'PostgreSQL owns admission, queue order, ticket state, and delivery intents.',
+        'Live updates are server-sent events, sent only after the database commits.',
+        'React and Vite build the frontend. Nginx serves it and proxies the API.',
+      ] },
+    ],
+    placeholder: { eyebrow: 'Ateneo de Zamboanga University', title: 'Easy Queue', text: 'Same-day lines for every office window.' },
+    gallery: [],
+    relatedSlugs: ['adzu-vp-cafeteria', 'social-development-unit'],
+  },
+  {
+    slug: 'adzu-vp-cafeteria', group: 'university', title: 'ADZU Cafeteria Management', period: 'Sep–Nov 2026', category: 'Management system',
+    company: 'Ateneo de Zamboanga University · Office of the VP for Administration', logo: '/images/adzu-logo.webp',
+    summary: 'A cafeteria management system for the university\'s VP for Administration office. It replaces the monitoring spreadsheets for inventory, concessionaires, order slips, invoices, and evaluations.',
+    role: 'Full-stack developer',
+    responsibilities: [
+      'I built inventory with delivery batches, order slips, and sales invoices.',
+      'I built concessionaire records, evaluations, violations, and supplier monitoring reports.',
+      'I set up staff accounts with four roles, plus a personal access key for each concessionaire stall.',
+      'I kept every money and stock change inside one locked database transaction.',
+    ],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Drizzle ORM', 'MySQL', 'TiDB Cloud', 'Vercel'],
+    bodySections: [
+      { heading: 'The problem', points: [
+        'The office tracked cafeteria supplies and concessionaires in separate spreadsheets.',
+        'Suppliers like Coke, water, and Asia Brewery each had their own monitoring sheet.',
+        'Goal: one system for stock, sales documents, and concessionaire records.',
+      ] },
+      { heading: 'Who uses it', points: [
+        'System Admin, Canteen Coordinator, and Staff Support sign in with a username and password.',
+        'Each concessionaire stall signs in with its own access key.',
+      ] },
+      { heading: 'Architecture', points: [
+        'Next.js App Router with React and shadcn/ui.',
+        'MySQL on TiDB Cloud through Drizzle ORM.',
+        'Money and stock writes are one transaction each, with row locks, so counts never drift.',
+      ] },
+    ],
+    placeholder: { eyebrow: 'Office of the VP for Administration', title: 'Cafeteria', text: 'Inventory, invoices and concessionaire records.' },
+    gallery: [],
+    relatedSlugs: ['easy-queue', 'ims'],
+  },
+  {
+    slug: 'fragscents', group: 'product', title: 'Fragscents', period: 'Oct 2026–Present', category: 'E-commerce storefront',
+    company: 'Fragscents (my own business)', logo: '/images/fragscents-logo.webp',
+    notice: 'Online checkout is not open yet. The storefront and catalog are live.',
+    summary: 'A storefront for my own perfume business, selling authentic Middle Eastern fragrances, with an owner console for products, restocks, and homepage content.',
+    role: 'Owner and full-stack developer',
+    responsibilities: [
+      'I designed and built the storefront: catalog, search, fragrance finder, product pages, and wishlist.',
+      'I built the owner console for products, stock, and the homepage sections.',
+      'I produced the product posters and short films and serve them from a CDN.',
+    ],
+    technologies: ['Astro', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers', 'Cloudflare D1', 'Cloudflare R2', 'Playwright'],
+    bodySections: [
+      { heading: 'The business', points: [
+        'I resell authentic Middle Eastern perfumes.',
+        'Customers used to ask for stock and prices one chat at a time.',
+        'Goal: a store people can browse on their phone, with live stock.',
+      ] },
+      { heading: 'What is on it', points: [
+        'A catalog with search, collections, and a fragrance finder.',
+        'Product pages with notes, posters, and short silent films.',
+        'An owner console behind Cloudflare Access.',
+      ] },
+      { heading: 'Architecture', points: [
+        'Astro renders the pages. React islands handle the interactive parts.',
+        'Cloudflare Workers runs it, with D1 for data and R2 for media.',
+        'Unit and browser tests run before every deploy.',
+      ] },
+    ],
+    cover: '/images/fragscents1.webp', gallery: ['/images/fragscents1.webp'],
+    externalUrl: 'https://www.fragscents.com', relatedSlugs: ['casadelentes', 'suntastic-website'],
+  },
+  {
+    slug: 'project-silip', group: 'product', title: 'Project SILIP', period: 'Jun 2026', category: 'Desktop QA tool',
+    company: 'Capytech E-Learning Solutions · Internship', logo: '/images/capytech-logo.webp',
+    summary: 'A local desktop tool that helps e-learning teams inspect, debug, and check SCORM courses before they upload them to an LMS.',
+    role: 'Solutions developer intern',
+    responsibilities: [
+      'I built the desktop app that imports and plays SCORM 1.2 and 2004 packages locally.',
+      'I built the live timeline of SCORM calls, variable changes, and course events.',
+      'I added automated checks for accessibility and spelling on the running course.',
+    ],
+    technologies: ['C#', '.NET', 'Photino.NET', 'ASP.NET Core', 'EF Core', 'SQLite', 'SignalR', 'React', 'TypeScript', 'Zustand', 'Python'],
+    bodySections: [
+      { heading: 'The problem', points: [
+        'Instructional designers export SCORM courses from Articulate 360.',
+        'Testing them meant uploading to an LMS every time something changed.',
+        'Goal: open and debug a course package on your own computer.',
+      ] },
+      { heading: 'How it works', points: [
+        'Import a SCORM zip. The app reads the manifest and plays the course.',
+        'A mock LMS API records every SCORM call and variable change in a timeline.',
+        'Accessibility and spelling checks run against the live course.',
+      ] },
+      { heading: 'Architecture', points: [
+        'Photino.NET desktop shell with a .NET Web API and EF Core on SQLite.',
+        'SignalR pushes telemetry to the React interface in real time.',
+        'An optional local Python helper answers questions about the course.',
+      ] },
+    ],
+    placeholder: { eyebrow: 'Capytech · Internship', title: 'Project SILIP', text: 'SCORM inspection on your own desktop.' },
+    gallery: [],
+    sourceUrl: 'https://github.com/ClydeQue/Project-Silip',
+    relatedSlugs: ['social-development-unit', 'easy-queue'],
+  },
+  {
+    slug: 'social-development-unit', group: 'university', title: 'Social Development Unit', period: 'Sept–Dec 2025', category: 'Full-stack platform',
     company: 'Ateneo de Zamboanga University · Social Development Unit', logo: '/images/sdu-logo-white.webp',
     summary: 'A centralized project-monitoring and reporting platform for six university offices.',
     role: 'Full-stack developer and project manager',
@@ -154,7 +356,7 @@ const projects = [
     externalUrl: 'https://ateneo-sdu.vercel.app', relatedSlugs: ['orsem-family-feud', 'ims'],
   },
   {
-    slug: 'leo-rent-a-car', title: 'LeoRentACar', period: 'Jul–Aug 2025', category: 'Client website',
+    slug: 'leo-rent-a-car', group: 'client', title: 'LeoRentACar', period: 'Jul–Aug 2025', category: 'Client website',
     company: 'LeoRentACar', logo: '/images/leo-logo.webp',
     notice: 'Client production site under maintenance. The link below opens the preview build.',
     summary: 'A responsive fleet and services website with email-based booking inquiries.',
@@ -183,7 +385,7 @@ const projects = [
     externalUrl: 'https://leorentacar-git-main-clydefois-projects.vercel.app', relatedSlugs: ['court-avenue', 'mujer-lgbtq'],
   },
   {
-    slug: 'mujer-lgbtq', title: 'Mujer LGBTQ+', period: '2024', category: 'Informational website',
+    slug: 'mujer-lgbtq', group: 'university', title: 'Mujer LGBTQ+', period: '2024', category: 'Informational website',
     company: 'Mujer-LGBT Organization Inc.', logo: '/images/mujer-logo.webp',
     summary: 'A team-built informational website for a Zamboanga City nonprofit human-rights organization.', role: 'Team contributor',
     responsibilities: [
@@ -208,7 +410,7 @@ const projects = [
     externalUrl: 'https://mujer-lgbt-zc.vercel.app', relatedSlugs: ['leo-rent-a-car', 'orsem-family-feud'],
   },
   {
-    slug: 'orsem-family-feud', title: 'OrSem 2025 Family Feud', period: '2025', category: 'Event experience',
+    slug: 'orsem-family-feud', group: 'university', title: 'OrSem 2025 Family Feud', period: '2025', category: 'Event experience',
     company: 'Ateneo de Zamboanga University · OrSem 2025', logo: '/images/feud-logo.webp',
     summary: 'For OrSem 2025, we built a custom Family Feud game with Next.js. A host control panel manages questions, answer reveals, strikes, and scores while a separate audience view shows the game board.', role: 'Implementation contributor',
     responsibilities: [
@@ -351,7 +553,7 @@ export const portfolio = deepFreeze({
           { text: 'I’ve worked with ' },
           { text: '5+ clients', emphasis: true },
           { text: ' on booking websites, content management systems, inventory systems, and POS integrations with thermal printers. My work includes ' },
-          { text: 'Next.js, NestJS, ASP.NET Core, GraphQL, and REST APIs', emphasis: true },
+          { text: 'Next.js, NestJS, ASP.NET Core, Go, GraphQL, and REST APIs', emphasis: true },
           { text: '. I’ve also worked on microservices and microfrontends, and I use AWS, Cloudflare, Docker, and GitHub Actions for delivery.' },
         ] },
         { segments: [
@@ -375,7 +577,7 @@ export const portfolio = deepFreeze({
           { text: 'I’ve worked with ' },
           { text: '5+ clients', emphasis: true },
           { text: ' on booking websites, content management systems, inventory systems, and POS integrations with thermal printers. I work with ' },
-          { text: 'Next.js, NestJS, ASP.NET Core, GraphQL, and REST APIs', emphasis: true },
+          { text: 'Next.js, NestJS, ASP.NET Core, Go, GraphQL, and REST APIs', emphasis: true },
           { text: '. I’ve also worked on microservices and microfrontends, and I use AWS, Cloudflare, Docker, and GitHub Actions for delivery.' },
         ] },
         { segments: [
