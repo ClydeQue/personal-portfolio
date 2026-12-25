@@ -16,7 +16,7 @@ function ProjectCard({ project }) {
         <p>{project.period}</p>
         <h3>{project.title}</h3>
         <p className="project-card__summary">{project.summary}</p>
-        {project.notice && <p className="project-notice project-notice--compact"><i aria-hidden="true" />Under maintenance</p>}
+        {project.notice && <p className="project-notice project-notice--compact"><i aria-hidden="true" />{project.notice}</p>}
         <button className="project-card__link" type="button" onClick={() => navigate(detailPath)}>View project <span aria-hidden="true">↗</span></button>
       </div>
     </article>

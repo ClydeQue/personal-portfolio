@@ -16,14 +16,15 @@ test('contains thirteen project case studies and two writing entries', () => {
   assert.deepEqual(portfolio.projects.slice(0, 3).map(({ slug }) => slug), ['ims', 'court-avenue', 'casadelentes'])
   assert.equal(portfolio.projects[0].title, 'Inventory Management System')
   assert.equal(portfolio.posts.length, 2)
-  assert.equal(portfolio.experiencePhases.length, 3)
+  assert.equal(portfolio.experiencePhases.length, 4)
   assert.deepEqual(portfolio.experiencePhases.map(({ organization }) => organization), [
-    'Ngnair Brice Holding', 'Capytech E-Learning Solutions', 'JP Consulting & Services LLC',
+    'Ateneo de Zamboanga University', 'Ngnair Brice Holding', 'Capytech E-Learning Solutions', 'JP Consulting & Services LLC',
   ])
   assert.equal(portfolio.education.degree, 'Bachelor of Science in Computer Science')
-  assert.equal(portfolio.projects.find(({ slug }) => slug === 'leo-rent-a-car').externalUrl, 'https://leorentacar-git-main-clydefois-projects.vercel.app')
-  assert.match(portfolio.experiencePhases[0].role, /Software Engineer.*AI Automation/)
-  assert.match(portfolio.experiencePhases[0].summary, /microservices and microfrontends/)
+  assert.equal(portfolio.projects.find(({ slug }) => slug === 'leo-rent-a-car').externalUrl, 'https://leorentacarph.com')
+  assert.equal(portfolio.experiencePhases[0].role, 'System Developer')
+  assert.match(portfolio.experiencePhases[1].role, /Software Engineer.*AI Automation/)
+  assert.match(portfolio.experiencePhases[1].summary, /microservices and microfrontends/)
   assert.ok(portfolio.projects.find(({ slug }) => slug === 'ims').technologies.includes('Cloudflare R2'))
   assert.ok(portfolio.projects.find(({ slug }) => slug === 'social-development-unit').technologies.includes('React PDF'))
   assert.ok(portfolio.projects.find(({ slug }) => slug === 'leo-rent-a-car').technologies.includes('React Router'))
