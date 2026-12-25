@@ -11,7 +11,7 @@ const deepFreeze = (value) => {
 
 const projects = [
   {
-    slug: 'ims', group: 'client', title: 'Inventory Management System', period: '2026–Present', category: 'Business application',
+    slug: 'ims', group: 'client', title: 'Inventory Management System', period: 'Jun 2026–Present', category: 'Business application',
     company: 'Mi Cosas Suntastic, Zamboanga City', companyUrl: 'https://www.facebook.com/p/Suntastic-Zambo-100063914957141/', logo: '/images/suntastic-logo.webp',
     summary: 'An inventory system for Mi Cosas Suntastic that tracks solar sales, product items, receipt batches, and supplier and customer repayments in one centralized database shared by Admin and Clerk.',
     role: 'Full-stack developer',
@@ -195,11 +195,11 @@ const projects = [
     externalUrl: 'https://suntasticzc.com', relatedSlugs: ['ims', 'court-avenue'],
   },
   {
-    slug: 'easy-queue', group: 'university', title: 'Easy Queue', period: '2026–Present', category: 'Queue management system',
+    slug: 'easy-queue', group: 'university', title: 'Easy Queue', period: 'Aug 2026–Present', category: 'Queue management system',
     company: 'Ateneo de Zamboanga University', logo: '/images/adzu-logo.webp',
     notice: 'In development. Not yet released on the school network.',
     summary: 'A same-day queue system for Ateneo de Zamboanga University offices. Students join the line for a specific window at Finance, Registrar, or Infirmary, and each window runs its own queue.',
-    role: 'Full-stack developer',
+    role: 'System developer',
     responsibilities: [
       'I built the visitor flow: sign in with an email code, pick an office window, and follow the ticket live.',
       'I built the clerk counter and the office admin views for calling, serving, and managing each line.',
@@ -294,7 +294,7 @@ const projects = [
     externalUrl: 'https://www.fragscents.com', relatedSlugs: ['casadelentes', 'suntastic-website'],
   },
   {
-    slug: 'project-silip', group: 'product', title: 'Project SILIP', period: 'Jun 2026', category: 'Desktop QA tool',
+    slug: 'project-silip', group: 'product', title: 'Project SILIP', period: 'Jun–Jul 2026', category: 'Desktop QA tool',
     company: 'Capytech E-Learning Solutions · Internship', logo: '/images/capytech-logo.webp',
     summary: 'A local desktop tool that helps e-learning teams inspect, debug, and check SCORM courses before they upload them to an LMS.',
     role: 'Solutions developer intern',
@@ -358,7 +358,6 @@ const projects = [
   {
     slug: 'leo-rent-a-car', group: 'client', title: 'LeoRentACar', period: 'Jul–Aug 2025', category: 'Client website',
     company: 'LeoRentACar', logo: '/images/leo-logo.webp',
-    notice: 'Client production site under maintenance. The link below opens the preview build.',
     summary: 'A responsive fleet and services website with email-based booking inquiries.',
     role: 'Freelance web developer and interface designer',
     responsibilities: [
@@ -382,7 +381,7 @@ const projects = [
       ] },
     ],
     cover: '/images/leo1.webp', gallery: ['/images/leo1.webp', '/images/leo2.webp'],
-    externalUrl: 'https://leorentacar-git-main-clydefois-projects.vercel.app', relatedSlugs: ['court-avenue', 'mujer-lgbtq'],
+    externalUrl: 'https://leorentacarph.com', relatedSlugs: ['court-avenue', 'mujer-lgbtq'],
   },
   {
     slug: 'mujer-lgbtq', group: 'university', title: 'Mujer LGBTQ+', period: '2024', category: 'Informational website',
@@ -445,14 +444,22 @@ const projects = [
 
 const experiencePhases = [
   {
-    organization: 'Ngnair Brice Holding', role: 'Software Engineer · AI Automation', period: 'Jul 2026–Present',
-    summary: 'I worked closely with the lead software engineer on frontend development, QA, and AI-assisted automation for payment products. I tested merchant onboarding, role-based navigation, and review workflows across microservices and microfrontends, then reproduced issues and verified fixes through regression testing.',
-    skills: [{ label: 'Next.js', icon: 'experience-react' }, { label: 'TypeScript', icon: 'experience-typescript' }, { label: 'GraphQL' }, { label: 'QA & regression' }, { label: 'AI automation' }, { label: 'Microfrontends' }],
+    organization: 'Ateneo de Zamboanga University', role: 'System Developer', period: 'Aug 2026–Present',
+    location: 'Zamboanga City, Philippines',
+    summary: 'I build Easy Queue, a system that lets students join campus office queues remotely and track their turn. I worked on the priority and first-come ordering in PostgreSQL, the live ticket updates, and the controls clerks use to call and serve students. I started it with Next.js and NestJS, then rebuilt it with Go and React.',
+    skills: [{ label: 'Next.js' }, { label: 'NestJS' }, { label: 'Go' }, { label: 'React' }, { label: 'PostgreSQL' }],
   },
   {
-    organization: 'Capytech E-Learning Solutions', role: 'Solutions Developer Intern', period: 'Jun 2026',
-    summary: 'I built a native SCORM QA sandbox and contributed to e-learning work. The sandbox helped with testing and debugging course packages locally.',
-    skills: [{ label: 'C#' }, { label: 'ASP.NET Core' }, { label: 'SQLite' }, { label: 'SCORM' }],
+    organization: 'Ngnair Brice Holding', role: 'Software Engineer · AI Automation', period: 'Jul 2026–Present',
+    location: 'Wyoming, USA · Remote',
+    summary: 'I work on frontend development, QA, and AI-assisted automation for payment products across microservices and microfrontends. I refactored about 45% of one payments microfrontend repository and built Next.js interfaces with Apollo GraphQL for merchant onboarding and access workflows. I also build Playwright regression checks and Python QA scripts, trace staging issues from the interface down to the services, and verify the fixes.',
+    skills: [{ label: 'Next.js', icon: 'experience-react' }, { label: 'TypeScript', icon: 'experience-typescript' }, { label: 'GraphQL' }, { label: 'Python' }, { label: 'QA & regression' }, { label: 'AI automation' }, { label: 'Microfrontends' }],
+  },
+  {
+    organization: 'Capytech E-Learning Solutions', role: 'Solutions Developer Intern', period: 'Jun–Jul 2026',
+    location: 'Zamboanga City, Philippines',
+    summary: 'I built a SCORM QA sandbox so the team could inspect course packages and reproduce playback issues locally. I also developed an offline Python retrieval service and customized Moodle interfaces for corporate e-learning clients. I received the Best Intern award.',
+    skills: [{ label: 'C#' }, { label: 'ASP.NET Core' }, { label: 'Python' }, { label: 'SQLite' }, { label: 'SCORM' }],
   },
   {
     organization: 'JP Consulting & Services LLC', role: 'Full Stack Developer', period: 'Jun 2025–Jul 2026',
@@ -470,7 +477,7 @@ const experiencePhases = [
 ]
 
 const education = {
-  school: 'Ateneo de Zamboanga University', degree: 'Bachelor of Science in Computer Science', period: '2023–Present',
+  school: 'Ateneo de Zamboanga University', degree: 'Bachelor of Science in Computer Science', period: 'Aug 2022–Present',
   logo: '/images/adzu_logo.png', href: 'https://adzu.edu.ph/',
   summary: 'I’m studying Computer Science and building my skills in web development, cloud computing, and systems architecture through coursework and projects.',
 }
@@ -545,9 +552,9 @@ export const portfolio = deepFreeze({
       techGroups: personalTechGroups,
       description: [
         { segments: [
-          { text: 'I started as a full-stack developer and now work remotely as a ' },
+          { text: 'I started as a full-stack developer and now work as a ' },
           { text: 'software engineer at NGnair', emphasis: true },
-          { text: ', a US-based company. I like being part of an engineering team where I can contribute and keep learning. In summer 2026, I interned at Capytech as a Solutions Developer.' },
+          { text: ' and a system developer at Ateneo de Zamboanga University. I like being part of an engineering team where I can contribute and keep learning. In summer 2026, I interned at Capytech as a Solutions Developer.' },
         ] },
         { segments: [
           { text: 'I’ve worked with ' },
@@ -569,9 +576,9 @@ export const portfolio = deepFreeze({
       techGroups: professionalTechGroups,
       about: [
         { segments: [
-          { text: 'Hi, I’m Clyde. I started as a full-stack developer and now work remotely as a ' },
+          { text: 'Hi, I’m Clyde. I started as a full-stack developer and now work as a ' },
           { text: 'software engineer at NGnair', emphasis: true },
-          { text: ', a US-based company. I like contributing to an engineering team and learning from the people I work with. In summer 2026, I interned at Capytech as a Solutions Developer.' },
+          { text: ' and a system developer at Ateneo de Zamboanga University. I like contributing to an engineering team and learning from the people I work with. In summer 2026, I interned at Capytech as a Solutions Developer.' },
         ] },
         { segments: [
           { text: 'I’ve worked with ' },

@@ -29,7 +29,7 @@ function ProjectShowcaseCard({ project, compact = false }) {
       </span>
       {destination
         ? <a href={destination} target="_blank" rel="noreferrer noopener" title={project.externalLabel || `Open ${project.title}`}>
-          {project.sourceUrl && !project.externalUrl && !project.companyUrl ? 'Source code' : project.companyUrl && !project.externalUrl ? 'Client page' : project.notice ? 'Preview site' : 'Live site'} <span aria-hidden="true">↗</span>
+          {project.sourceUrl && !project.externalUrl && !project.companyUrl ? 'Source code' : project.companyUrl && !project.externalUrl ? 'Client page' : 'Live site'} <span aria-hidden="true">↗</span>
         </a>
         : <button type="button" onClick={() => navigate('/projects/' + project.slug)}>
           Project details <span aria-hidden="true">↗</span>
