@@ -8,13 +8,13 @@ export const DEFAULT_IMAGE = '/og-image.png'
 const person = 'Kenneth Clyde Que'
 const defaults = {
   title: `${person} | Software Engineer`,
-  description: 'Clyde Que is a software engineer at Ngnair. He builds web applications and business systems with Next.js, NestJS, ASP.NET Core, GraphQL, and REST APIs.',
+  description: 'Clyde Que is a software engineer at NGnair. He builds web applications and business systems with Next.js, NestJS, ASP.NET Core, GraphQL, and REST APIs.',
 }
 
 const staticPages = {
-  about: { title: `About | ${person}, Software Engineer`, description: 'About Clyde Que: software engineer at Ngnair, system developer at Ateneo de Zamboanga University, former Capytech Solutions Developer intern, and full-stack builder for client systems and websites.' },
+  about: { title: `About | ${person}, Software Engineer`, description: 'About Clyde Que: software engineer at NGnair, system developer at Ateneo de Zamboanga University, former Capytech Solutions Developer intern, and full-stack builder for client systems and websites.' },
   projects: { title: `Projects | ${person}`, description: 'Projects by Kenneth Clyde Que: an inventory management system, court and camera booking platforms, university systems, and client websites.' },
-  experience: { title: `Experience | ${person}`, description: 'Work experience of Kenneth Clyde Que: System Developer at Ateneo de Zamboanga University, Software Engineer at Ngnair Brice Holding, Solutions Developer Intern at Capytech, and Full Stack Developer at JP Consulting & Services LLC from June 2025 to July 2026.' },
+  experience: { title: `Experience | ${person}`, description: 'Work experience of Kenneth Clyde Que: System Developer at Ateneo de Zamboanga University, Software Engineer at NGnair Payments, Solutions Developer Intern at Capytech, and Full Stack Developer at JP Consulting & Services LLC from June 2025 to July 2026.' },
   collection: { title: `Collection | ${person}`, description: 'Reference notes and resources collected by Kenneth Clyde Que on development, architecture, and tooling.' },
   blog: { title: `Writing | ${person}`, description: 'Case-study notes by Kenneth Clyde Que on the systems he has built.' },
 }
@@ -52,7 +52,7 @@ export const personSchema = {
   url: SITE_URL,
   image: absoluteUrl('/images/profme.webp'),
   jobTitle: 'Software Engineer',
-  worksFor: { '@type': 'Organization', name: 'Ngnair Brice Holding', url: 'https://ngnair.com/' },
+  worksFor: { '@type': 'Organization', name: 'NGnair Payments', url: 'https://ngnair.com/' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Ateneo de Zamboanga University', url: 'https://adzu.edu.ph/' },
   knowsAbout: ['Software engineering', 'Full-stack development', 'React', 'Next.js', 'NestJS', 'TypeScript', 'ASP.NET Core', 'GraphQL', 'REST APIs', 'Cloudflare Workers', 'QA automation'],
   sameAs: [portfolio.socials.github, portfolio.socials.linkedin],

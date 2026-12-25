@@ -31,7 +31,7 @@ const renderParticlePortrait = async () => {
 test('personal home renders organization marks and emphasized description copy', async () => {
   const html = await renderHome('personal')
 
-  assert.match(html, /<img[^>]+alt="Ngnair Brice Holding"/)
+  assert.match(html, /<img[^>]+alt="NGnair Payments"/)
   assert.match(html, /<img[^>]+alt="Ateneo de Zamboanga University"/)
   assert.match(html, /<img[^>]+alt="Capytech E-Learning Solutions"/)
   assert.match(html, /<strong[^>]*>software engineer at NGnair<\/strong>/)

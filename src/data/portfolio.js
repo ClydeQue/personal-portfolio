@@ -450,7 +450,7 @@ const experiencePhases = [
     skills: [{ label: 'Next.js' }, { label: 'NestJS' }, { label: 'Go' }, { label: 'React' }, { label: 'PostgreSQL' }],
   },
   {
-    organization: 'Ngnair Brice Holding', role: 'Software Engineer · AI Automation', period: 'Jul 2026–Present',
+    organization: 'NGnair Payments', role: 'Software Engineer · AI Automation', period: 'Jul 2026–Present',
     location: 'Wyoming, USA · Remote',
     summary: 'I work on frontend development, QA, and AI-assisted automation for payment products across microservices and microfrontends. I refactored about 45% of one payments microfrontend repository and built Next.js interfaces with Apollo GraphQL for merchant onboarding and access workflows. I also build Playwright regression checks and Python QA scripts, trace staging issues from the interface down to the services, and verify the fixes.',
     skills: [{ label: 'Next.js', icon: 'experience-react' }, { label: 'TypeScript', icon: 'experience-typescript' }, { label: 'GraphQL' }, { label: 'Python' }, { label: 'QA & regression' }, { label: 'AI automation' }, { label: 'Microfrontends' }],
@@ -545,7 +545,7 @@ export const portfolio = deepFreeze({
       eyebrow: 'Software engineer / product builder', title: 'Clyde Que', greeting: 'I’m', displayName: 'CLYDE',
       statement: 'I build web applications and business systems that make everyday work easier.',
       associations: [
-        { name: 'Ngnair Brice Holding', logo: '/images/associations/ngnair.svg', alt: 'Ngnair Brice Holding', href: 'https://ngnair.com/' },
+        { name: 'NGnair Payments', logo: '/images/associations/ngnair.svg', alt: 'NGnair Payments', href: 'https://ngnair.com/' },
         { name: 'Ateneo de Zamboanga University', logo: '/images/adzu_logo.png', alt: 'Ateneo de Zamboanga University', href: 'https://adzu.edu.ph/' },
         { name: 'Capytech E-Learning Solutions', logo: '/images/associations/capytech.png', alt: 'Capytech E-Learning Solutions', href: 'https://capytech.com/en/' },
       ],

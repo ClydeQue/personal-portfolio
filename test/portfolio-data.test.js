@@ -18,7 +18,7 @@ test('contains thirteen project case studies and two writing entries', () => {
   assert.equal(portfolio.posts.length, 2)
   assert.equal(portfolio.experiencePhases.length, 4)
   assert.deepEqual(portfolio.experiencePhases.map(({ organization }) => organization), [
-    'Ateneo de Zamboanga University', 'Ngnair Brice Holding', 'Capytech E-Learning Solutions', 'JP Consulting & Services LLC',
+    'Ateneo de Zamboanga University', 'NGnair Payments', 'Capytech E-Learning Solutions', 'JP Consulting & Services LLC',
   ])
   assert.equal(portfolio.education.degree, 'Bachelor of Science in Computer Science')
   assert.equal(portfolio.projects.find(({ slug }) => slug === 'leo-rent-a-car').externalUrl, 'https://leorentacarph.com')
@@ -121,7 +121,7 @@ test('bio covers current role, client work, APIs, delivery, and AI workflow', ()
 
 test('home associations render as meaningful local organization marks', () => {
   assert.deepEqual(portfolio.home.personal.associations.map(({ name }) => name), [
-    'Ngnair Brice Holding',
+    'NGnair Payments',
     'Ateneo de Zamboanga University',
     'Capytech E-Learning Solutions',
   ])
