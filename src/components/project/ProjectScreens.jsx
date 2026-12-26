@@ -7,7 +7,9 @@ import { MOTION, gsap, useGSAP } from '../../app/motion.js'
 // Systems without public screenshots show whose they are instead.
 export default function ProjectScreens({ project, alt = '', eager = false, showSecond = false }) {
   const root = useRef(null)
-  const { main, second, tall, centred } = project.look
+  const { main, second, tall, centred, size: [width, height] = [1440, 900] } = project.look
+  // A case study shows its screen first. Home fetches its four quietly, so a fast scroll never meets an empty slab.
+  const priority = eager ? 'high' : showSecond ? 'low' : undefined
 
   useGSAP(() => {
     const media = gsap.matchMedia()
@@ -42,7 +44,7 @@ export default function ProjectScreens({ project, alt = '', eager = false, showS
   return <div className="screens" ref={root}>
     <div className="screens__scene">
       {main
-        ? <img className={`screens__slab screens__main${centred ? ' screens__main--centred' : ''}`} data-cover={project.slug} src={main} alt={alt} width="1440" height="900" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
+        ? <img className={`screens__slab screens__main${centred ? ' screens__main--centred' : ''}`} data-cover={project.slug} src={main} alt={alt} width={width} height={height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority} />
         : <div className="screens__slab screens__main screens__main--logo" data-cover={project.slug}>
           <img src={project.logo} alt="" width="160" height="160" />
           <p>{project.placeholder}</p>

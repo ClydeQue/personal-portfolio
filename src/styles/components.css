@@ -94,11 +94,11 @@
   display: block;
   width: 100%;
   border-radius: var(--media-radius);
-  background: var(--white);
+  background: color-mix(in srgb, var(--tile) 80%, var(--white));
   box-shadow: 0 0 0 1px rgb(22 18 29 / .1), 0 2px 3px rgb(22 18 29 / .2), 0 28px 44px -18px rgb(22 18 29 / .5);
 }
 .screens__main { transform-origin: 50% 100%; }
-.screens__main--logo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; padding: 2rem 1.5rem; color: var(--ink); font-weight: 600; text-align: center; }
+.screens__main--logo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; padding: 2rem 1.5rem; color: var(--ink); background: var(--white); font-weight: 600; text-align: center; }
 .screens__main--logo img { width: auto; height: clamp(84px, 11vw, 150px); }
 .screens__second { position: absolute; right: max(-9%, var(--pad) * -.75); bottom: -17%; width: 50%; }
 .screens__second--tall { right: -3%; width: 27%; }
