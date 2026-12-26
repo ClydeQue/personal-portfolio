@@ -58,10 +58,17 @@ The GitHub calendar is a committed snapshot, not a live browser request.
 GitHub CLI access and writes `src/data/githubActivity.js`. Review the generated
 diff before committing. Keep credentials out of source files.
 
-## Opening figure
+## The two views
 
-The sparkles on Home fill an outline traced from `public/images/profme.png`. To change the
-shape, replace the `head` and `body` paths in `src/components/portrait/portrait.js`.
+Personal is the site with the lights off and Clyde as loose particles. Professional is the same
+site with the lights on and his photo. Both colour sets are in `src/styles/tokens.css`.
+
+The particle figure stands exactly where the photo would be. If `public/images/profme.webp` is
+replaced, update the hair, chin and nose positions in `standIn` in
+`src/components/portrait/portrait.js`, or the two will no longer line up.
+
+`public/og-image.png`, the picture shown when the site is shared, is a screenshot of the
+Professional opening at 1200 by 630.
 
 ## Publishing
 

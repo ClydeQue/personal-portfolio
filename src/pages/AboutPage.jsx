@@ -14,7 +14,7 @@ export default function AboutPage() {
     gsap.matchMedia().add(MOTION, () => gsap.to('.about-head__arc', { rotation: 170, ease: 'none', scrollTrigger: { trigger: photo.current, start: 'top 60%', end: 'bottom top', scrub: .6 } }))
   }, { scope: photo })
 
-  return <div className="page frame">
+  return <div className="page">
     <header className="about-head">
       <div className="page-head">
         <PageTitle>A little about me</PageTitle>

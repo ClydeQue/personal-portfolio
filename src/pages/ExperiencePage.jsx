@@ -6,7 +6,7 @@ import Roles from '../components/ui/Roles.jsx'
 import { portfolio } from '../data/portfolio.js'
 
 export default function ExperiencePage() {
-  return <div className="page frame">
+  return <div className="page">
     <header className="page-head">
       <PageTitle>Work and experience</PageTitle>
       <p className="lead">I build, test, and maintain web applications with teams and clients.</p>

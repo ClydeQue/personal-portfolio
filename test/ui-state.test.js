@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { switchLights } from '../src/app/pageSwap.js'
 import { readPortfolioView, VIEW_STORAGE_KEY, writePortfolioView } from '../src/app/uiState.js'
 
 test('view storage accepts only Personal and Professional', () => {
@@ -15,4 +16,12 @@ test('view persistence normalizes writes and tolerates unavailable storage', () 
   assert.equal(writePortfolioView({ setItem: (...args) => writes.push(args) }, 'professional'), true)
   assert.deepEqual(writes, [['portfolio-view', 'professional']])
   assert.equal(writePortfolioView({ setItem: () => { throw new Error('blocked') } }, 'personal'), false)
+})
+
+test('the view changes at once where the browser cannot animate the light', (t) => {
+  globalThis.document = {}
+  t.after(() => { delete globalThis.document })
+  let changes = 0
+  switchLights(true, undefined, () => { changes += 1 })
+  assert.equal(changes, 1)
 })

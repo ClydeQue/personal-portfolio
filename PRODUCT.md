@@ -28,7 +28,8 @@ rental, a receipt photobooth, university queues and cafeteria records.
 
 ## Operating Context
 
-- Two saved views of Home: Personal and Professional.
+- Two saved views: Personal (dark, particle figure) and Professional (light, photo, Home as a resume).
+- A sidebar on every page. Under 1024px it becomes a bar with a Menu button.
 - 13 projects, 4 roles, 2 writing notes, 4 collection resources, one resume PDF.
 - GitHub activity is a committed snapshot refreshed by a scheduled workflow.
 
@@ -42,9 +43,11 @@ rental, a receipt photobooth, university queues and cafeteria records.
 ## Brand Commitments
 
 - The mark: one orange arc, one cyan arc, one magenta arc, violet where the last two overlap.
-- The opening figure is his outline in sparkles: no face, flat, and still until someone touches it
-  (Clyde, 2026-12-27). Its hover response stays (Clyde, 2026-12-26).
-- GSAP scroll motion, parallax and minimal 3D elsewhere (Clyde, 2026-12-26).
+- Personal shows the original particle figure: loose particles with depth, no face, still until someone
+  hovers or taps. Professional shows his regular photo (Clyde, 2026-12-27).
+- A sidebar instead of a top navigation, after https://bryllim.com/resources but not a copy
+  (Clyde, 2026-12-27).
+- GSAP scroll motion, parallax and minimal 3D (Clyde, 2026-12-26).
 - First-person voice from `VOICE.md`. Bold emphasis stays selective.
 - Buttons must look and feel like buttons. No hover effect on anything that is not clickable.
 

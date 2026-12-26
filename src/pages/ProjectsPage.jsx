@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { Flip, MOTION, ScrollTrigger, gsap, useGSAP } from '../app/motion.js'
 import ProjectTile from '../components/project/ProjectTile.jsx'
-import { tileSpans } from '../components/project/tileLayout.js'
 import PageTitle from '../components/ui/PageTitle.jsx'
 import { portfolio } from '../data/portfolio.js'
 
@@ -18,7 +17,6 @@ export default function ProjectsPage() {
   const before = useRef(null)
   const [group, setGroup] = useState('all')
   const visible = projectsIn(group)
-  const spans = tileSpans(visible.length)
 
   const choose = (id) => {
     if (id === group) return
@@ -37,7 +35,7 @@ export default function ProjectsPage() {
     })
   }, { dependencies: [group] })
 
-  return <div className="page frame">
+  return <div className="page">
     <header className="page-head">
       <PageTitle>Projects</PageTitle>
       <p className="lead">Here are some projects I’ve worked on for clients, university offices, events, and my own business. I explain what each one does, how it works, and the part I contributed.</p>
@@ -50,7 +48,7 @@ export default function ProjectsPage() {
     <h2 className="sr-only">All projects</h2>
     <p className="sr-only" role="status">Showing {visible.length} projects</p>
     <div className="tiles" ref={grid}>
-      {visible.map((project, index) => <ProjectTile key={project.slug} project={project} span={spans[index]} />)}
+      {visible.map((project) => <ProjectTile key={project.slug} project={project} />)}
     </div>
   </div>
 }

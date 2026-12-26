@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { swapPage } from './app/pageSwap.js'
+import { swapPage, switchLights } from './app/pageSwap.js'
 import { matchRoute, navigate, subscribeToRoute } from './app/router.js'
 import { applyDocumentMeta, pageMeta } from './app/seo.js'
 import { readPortfolioView, writePortfolioView } from './app/uiState.js'
@@ -48,12 +48,21 @@ export default function App() {
 
   useEffect(() => applyDocumentMeta(pageMeta(route.path)), [route.path])
 
-  const changeView = (next) => {
+  // Personal is the site with the lights off, Professional with the lights on. tokens.css holds both.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.view = view
+    document.querySelector('meta[name="theme-color"]').content = view === 'professional' ? '#ffffff' : '#0f0c14'
+  }, [view])
+
+  const changeView = (next, button) => {
     if (next === view) return
     writePortfolioView(storage(), next)
-    setView(next)
-    window.scrollTo(0, 0)
-    if (route.name !== 'home') navigate('/')
+    switchLights(next === 'professional', button, () => {
+      document.querySelector('.menu').close()
+      flushSync(() => setView(next))
+      window.scrollTo(0, 0)
+      if (route.name !== 'home') navigate('/')
+    })
   }
 
   return <PortfolioShell path={route.path} view={view} onViewChange={changeView}>

@@ -561,8 +561,8 @@ export const portfolio = deepFreeze({
   },
   resume: '/portfolio/KennethClydeQue_Resume.pdf',
   navigation: [
-    { label: 'About', path: '/about' }, { label: 'Projects', path: '/projects' },
-    { label: 'Experience', path: '/experience' }, { label: 'Collection', path: '/collection' },
+    [{ label: 'Home', path: '/' }, { label: 'Projects', path: '/projects' }, { label: 'Experience', path: '/experience' }, { label: 'About', path: '/about' }],
+    [{ label: 'Writing', path: '/blog' }, { label: 'Collection', path: '/collection' }],
   ],
   socials: {
     github: 'https://github.com/ClydeQue', linkedin: 'https://www.linkedin.com/in/kenneth-que/', email: 'mailto:kennethque101@gmail.com',

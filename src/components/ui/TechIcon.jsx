@@ -20,6 +20,9 @@ const singleColour = new Set([
   'cloudflareworkers', 'cloudflare', 'githubactions', 'vercel', 'claude', 'neovim', 'lua', 'vite',
 ])
 
+// These have dark lettering, so on the dark page they are drawn in ink too.
+const darkLettering = new Set(['aws', 'git', 'nodejs', 'tailwind-mark'])
+
 // Practices, and tools without a free logo, get a plain pictogram instead of an invented mark.
 const pictograms = {
   Java: 'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 2v4M12 2v4',
@@ -41,7 +44,8 @@ const pictograms = {
 
 export default function TechIcon({ name }) {
   const logo = logos[name]
+  const tone = singleColour.has(logo) ? ' tech-icon--mono' : darkLettering.has(logo) ? ' tech-icon--dark' : ''
   return logo
-    ? <img className={`tech-icon${singleColour.has(logo) ? ' tech-icon--mono' : ''}`} src={`/techstack/${logo}.svg`} alt="" width="22" height="22" loading="lazy" />
+    ? <img className={`tech-icon${tone}`} src={`/techstack/${logo}.svg`} alt="" width="22" height="22" loading="lazy" />
     : <svg className="tech-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d={pictograms[name]} /></svg>
 }

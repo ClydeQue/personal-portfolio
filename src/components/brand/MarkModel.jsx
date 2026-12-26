@@ -72,7 +72,7 @@ export default function MarkModel({ open }) {
 
     const media = gsap.matchMedia()
     media.add(MOTION, () => {
-      gsap.fromTo(spin, { value: -Math.PI * 1.15 }, { value: 0, ease: 'none', onUpdate: pose, scrollTrigger: { trigger: host, start: 'top bottom', end: 'center 55%', scrub: .7 } })
+      gsap.fromTo(spin, { value: -Math.PI * 1.15 }, { value: 0, ease: 'none', onUpdate: pose, scrollTrigger: { trigger: host, start: 'top bottom', end: 'clamp(center 55%)', scrub: .7 } })
       const turnX = gsap.quickTo(lean, 'x', { duration: .7, onUpdate: pose })
       const turnY = gsap.quickTo(lean, 'y', { duration: .7, onUpdate: pose })
       const follow = ({ clientX, clientY }) => {

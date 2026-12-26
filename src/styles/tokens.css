@@ -16,35 +16,71 @@
 }
 
 :root {
-  /* Orange, cyan, magenta and violet come from the mark. Everything else is ink on white. */
+  /* The four colours of the mark, and the two that never change with the light. */
   --orange: #ff9c30;
   --cyan: #04dff8;
   --magenta: #ff1ffd;
   --violet: #a208ff;
+  --black: #16121d;
+  --white: #fff;
+
+  /* Lights on: the Professional view. */
+  color-scheme: light;
+  --ground: #fff;
   --ink: #16121d;
   --ink-2: #57525f;
   --ink-3: #6e6878;
   --line: #e4e1e8;
   --soft: #f5f3f7;
-  --white: #fff;
+  --solid-hover: #342c42;
+  --solid-edge: rgb(0 0 0 / .55);
+  --plain: #fff;
+  --plain-hover: #f5f3f7;
+  --plain-edge: rgb(22 18 29 / .16);
+  --plain-rim: rgb(22 18 29 / .12);
+  --shadow: rgb(22 18 29 / .5);
+  --track: #eae7ee;
+  --thumb: #fff;
 
   --font: Gabarito, 'Gabarito fallback', system-ui, sans-serif;
-  --display: clamp(3.25rem, 1.3rem + 6.6vw, 6rem);
-  --title: clamp(2.75rem, 1.3rem + 5vw, 5rem);
-  --heading: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
-  --subheading: clamp(1.375rem, 1.2rem + .7vw, 1.75rem);
-  --lead: clamp(1.1875rem, 1.05rem + .6vw, 1.5rem);
+  --display: clamp(3rem, 1.9rem + 3.4vw, 5rem);
+  --title: clamp(2.375rem, 1.9rem + 1.7vw, 3.25rem);
+  --heading: clamp(1.625rem, 1.45rem + .75vw, 2rem);
+  --subheading: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem);
+  --lead: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem);
 
-  --gutter: clamp(20px, 4.6vw, 64px);
-  --header: 76px;
-  --gap: clamp(14px, 1.5vw, 20px);
-  --tile-radius: clamp(22px, 2.4vw, 32px);
-  --media-radius: 14px;
+  --page: 1200px;
+  --gutter: clamp(20px, 4.6vw, 48px);
+  --header: 64px;
+  --gap: clamp(14px, 1.4vw, 18px);
+  --tile-radius: clamp(20px, 1.9vw, 26px);
+  --media-radius: 12px;
 
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-in-out: cubic-bezier(.77, 0, .175, 1);
 }
 
-@media (max-width: 700px) {
-  :root { --header: 64px; }
+/* Lights off: the Personal view. */
+[data-view='personal'] {
+  color-scheme: dark;
+  --ground: #0f0c14;
+  --ink: #f6f4f9;
+  --ink-2: #b9b2c5;
+  --ink-3: #958da4;
+  --line: #2c2735;
+  --soft: #1b1723;
+  --solid-hover: #dcd7e5;
+  --solid-edge: rgb(22 18 29 / .3);
+  --plain: #2a2534;
+  --plain-hover: #383145;
+  --plain-edge: rgb(0 0 0 / .45);
+  --plain-rim: rgb(255 255 255 / .11);
+  --shadow: rgb(0 0 0 / .8);
+  --track: #1f1a28;
+  --thumb: #453c55;
+}
+
+/* The sidebar replaces the top bar. */
+@media (min-width: 1024px) {
+  :root { --header: 0px; }
 }
