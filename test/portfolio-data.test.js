@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { portfolio } from '../src/data/portfolio.js'
 
 const collectMediaPaths = (value, found = []) => {
@@ -174,4 +174,14 @@ test('text on every project colour, and on its inverted buttons, is easy to read
     const ratio = (light + .05) / (dark + .05)
     assert.ok(ratio >= 4.5, `${slug} is ${ratio.toFixed(2)}:1`)
   }
+})
+
+test('every main screenshot states its real size, so pages do not jump when it loads', () => {
+  const webpSize = (path) => {
+    const bytes = readFileSync(new URL(`../public${path}`, import.meta.url))
+    return bytes.toString('latin1', 12, 16) === 'VP8X'
+      ? [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1]
+      : [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff]
+  }
+  for (const { look } of portfolio.projects) if (look.main) assert.deepEqual(look.size ?? [1440, 900], webpSize(look.main), look.main)
 })

@@ -81,7 +81,7 @@
 .case__body ul { display: grid; gap: .75rem; max-width: 66ch; }
 .case__body ul li { padding-left: 1.6em; background: radial-gradient(closest-side, var(--ink) 94%, transparent) 0 .62em / .5em .5em no-repeat; border-radius: 0; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; gap: var(--gap); }
-.gallery img { width: 100%; border-radius: var(--media-radius); box-shadow: 0 0 0 1px var(--line), 0 20px 34px -22px rgb(22 18 29 / .45); }
+.gallery img { aspect-ratio: auto 16 / 10; width: 100%; border-radius: var(--media-radius); box-shadow: 0 0 0 1px var(--line), 0 20px 34px -22px rgb(22 18 29 / .45); }
 @media (min-width: 700px) {
   .gallery:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; }
 }
