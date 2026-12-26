@@ -58,11 +58,10 @@ The GitHub calendar is a committed snapshot, not a live browser request.
 GitHub CLI access and writes `src/data/githubActivity.js`. Review the generated
 diff before committing. Keep credentials out of source files.
 
-## Portrait
+## Opening figure
 
-The dots of the Home portrait are generated from `public/images/profme.png`. To use a
-new photo, follow the usage lines in `scripts/portrait/landmarks.swift` (macOS only),
-then the ones in `scripts/portrait/stipple.py`.
+The sparkles on Home fill an outline traced from `public/images/profme.png`. To change the
+shape, replace the `head` and `body` paths in `src/components/portrait/portrait.js`.
 
 ## Publishing
 

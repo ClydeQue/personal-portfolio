@@ -39,11 +39,11 @@ The values live in `src/styles/tokens.css`. This file says how to use them.
 
 **Creative North Star: "Dots and arcs"**
 
-Clyde's mark is made of thick arcs, and his portrait is made of dots. The site uses those two
+Clyde's mark is made of thick arcs, and his outline is filled with sparkling dots. The site uses those two
 materials and nothing else, so the projects can bring their own colour. The page around them is
 plain: white, violet-black ink, one typeface.
 
-- Dots carry people and activity: the portrait, the GitHub year.
+- Dots carry people and activity: the opening figure, the GitHub year.
 - Arcs carry structure: the mark, the career path, the ring behind the About photo.
 - A project always appears in its client's colours, with its real screenshots.
 
@@ -68,7 +68,7 @@ text stay under 66 characters. No capitals-only labels, no small line above a he
 - One column up to 1240px, with the gutter on both sides.
 - Project tiles fill rows of two and three on a 12-column grid (`tileSpans`), two columns under
   1060px and one under 700px.
-- The main navigation becomes a Menu button under 1060px.
+- The main navigation becomes a Menu button under 1100px.
 - The Home opening stands text and portrait side by side in landscape, and stacks them in portrait.
 
 ## Elevation & Depth
@@ -88,8 +88,9 @@ strokes on a 24px grid.
   Every target is at least 44px.
 - **Choices**: the project filter and the activity years. Pressed is white text on ink.
 - **Project tile and panel**: the whole surface opens the project. The screenshot leans toward the pointer.
-- **Portrait**: 15,000 dots. The face turns to the pointer, the dots part around it, a click sends a
-  ripple, and scrolling turns the face into the mark. Clyde asked to keep the hover (2026-12-26).
+- **Opening figure**: Clyde's outline in 20,000 white sparkles. No face, no depth and no movement of its
+  own (Clyde, 2026-12-27). The sparkles part around the pointer, a click sends a ripple, and scrolling
+  sends them into the mark. Clyde asked to keep the hover (2026-12-26).
 - **Solid mark**: in the footer of every page. It turns with the scroll and comes apart on click.
 
 **The One Motion Rule.** Each material moves in its own way: dots travel, screenshots stand up, the
@@ -101,6 +102,7 @@ a visitor who asks for less motion gets the finished page.
 
 - **Do** show content without waiting for an animation.
 - **Do** add a look in `projectLooks.js` for every new project.
-- **Don't** put a hover effect on anything that is not clickable.
+- **Don't** put a hover effect on anything that is not clickable. The opening figure is the one exception.
+- **Don't** draw Clyde's face in dots, and don't turn or sway the figure.
 - **Don't** use gradients, glass, card outlines, badges or decorative icons.
 - **Don't** tint, grey out or fake a screenshot. If there is none, say so.

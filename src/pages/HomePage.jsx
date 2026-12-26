@@ -16,11 +16,11 @@ import { portfolio } from '../data/portfolio.js'
 const ParticlePortrait = lazy(() => import('../components/portrait/ParticlePortrait.jsx'))
 const { identity, resume, socials, bio, associations, projects } = portfolio
 
-// The face stands on orange. Scrolling turns it, and its dots leave to form the mark on white,
+// Clyde's outline stands on orange in sparkles. Scrolling sends them off to form the mark on white,
 // next to the paragraph that says where Clyde works.
 function Opening() {
   const root = useRef(null)
-  const pose = useRef({ morph: 0, turn: 0 })
+  const pose = useRef({ morph: 0 })
 
   useGSAP(() => {
     gsap.matchMedia().add({ moving: `${MOTION} and (min-height: 600px)`, any: 'all' }, ({ conditions }) => {
@@ -31,7 +31,6 @@ function Opening() {
           onUpdate: () => setGround(timeline.progress() < .56),
         })
         timeline
-          .to(pose.current, { turn: Math.PI * 2, duration: .72, ease: 'power2.inOut' }, .1)
           .to(pose.current, { morph: 1, duration: .66 }, .14)
           .to('.opening__ground', { opacity: 0, duration: .34 }, .24)
           .set({}, {}, 1)
@@ -47,7 +46,7 @@ function Opening() {
     <div className="opening__track">
       <div className="opening__stage">
         <div className="opening__ground" />
-        <Suspense><ParticlePortrait alt={`Portrait of ${identity.name} drawn in dots`} pose={pose} /></Suspense>
+        <Suspense><ParticlePortrait alt={`Outline of ${identity.name} filled with sparkles`} pose={pose} /></Suspense>
       </div>
       <div className="opening__cap"><div className="opening__ground" /></div>
       <div className="opening__hello frame">

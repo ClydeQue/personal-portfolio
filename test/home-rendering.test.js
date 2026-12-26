@@ -86,7 +86,7 @@ test('pale single-color logos render as dark shapes without flattening multicolo
   for (const name of ['C#', 'Codex CLI', 'TypeScript']) assert.ok(!isInk(name), `${name} must preserve its internal detail`)
 })
 
-test('particle hero describes the portrait and never renders the profile photo behind the canvas', async () => {
+test('particle hero describes the figure and never renders the profile photo behind the canvas', async () => {
   const portrait = (await render('/src/components/portrait/ParticlePortrait.jsx', { alt: 'Kenneth Clyde Que' })).querySelector('.particle-portrait')
   assert.ok(portrait.querySelector('canvas'))
   assert.equal(portrait.querySelector('img, picture'), null)

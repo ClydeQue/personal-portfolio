@@ -42,8 +42,9 @@ rental, a receipt photobooth, university queues and cafeteria records.
 ## Brand Commitments
 
 - The mark: one orange arc, one cyan arc, one magenta arc, violet where the last two overlap.
-- The particle portrait and its hover response stay (Clyde, 2026-12-26).
-- GSAP scroll motion, parallax and minimal 3D (Clyde, 2026-12-26).
+- The opening figure is his outline in sparkles: no face, flat, and still until someone touches it
+  (Clyde, 2026-12-27). Its hover response stays (Clyde, 2026-12-26).
+- GSAP scroll motion, parallax and minimal 3D elsewhere (Clyde, 2026-12-26).
 - First-person voice from `VOICE.md`. Bold emphasis stays selective.
 - Buttons must look and feel like buttons. No hover effect on anything that is not clickable.
 
