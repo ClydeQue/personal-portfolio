@@ -15,7 +15,7 @@ Personal and Professional Home, About, Experience, projects, and writing.
   achievements, metrics, experience, or ownership claims.
 - Describe AI as part of Clyde’s workflow and learning, alongside understanding
   the code and testing it. Avoid generic AI slogans or defensive disclaimers.
-- Keep selective blue/bold emphasis on useful skills and experience, not entire
+- Keep selective bold emphasis on useful skills and experience, not entire
   paragraphs. Professional mode is more compact, not a different personality.
 - For future public-facing rewrites, show Clyde a representative draft before
   publishing. The September 3 first-person direction was reviewed and approved.

@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { portfolio } from '../src/data/portfolio.js'
 
 const collectMediaPaths = (value, found = []) => {
@@ -65,7 +66,7 @@ test('writing case-study copy stays factual about the work instead of publicatio
 })
 
 test('tech stack reflects project, GitHub, cloud, AI, and editor evidence without mixing categories', () => {
-  const groups = new Map(portfolio.home.professional.techGroups.map(({ title, items }) => [title, items]))
+  const groups = new Map(portfolio.techGroups.map(({ title, items }) => [title, items]))
 
   assert.deepEqual([...groups.keys()], [
     'Languages & frontend', 'Services & architecture', 'Data stores',
@@ -93,7 +94,7 @@ test('tech stack reflects project, GitHub, cloud, AI, and editor evidence withou
   assert.ok(!groups.get('Authentication & security').includes('Better Auth'))
   assert.ok(!groups.get('Cloud & delivery').includes('AWS IAM'))
   assert.equal(portfolio.identity.location, undefined)
-  const descriptionCopy = portfolio.home.personal.description
+  const descriptionCopy = portfolio.bio
     .flatMap(({ segments }) => segments.map(({ text }) => text))
     .join(' ')
   assert.match(descriptionCopy, /microservices and microfrontends/i)
@@ -111,39 +112,32 @@ test('every project card uses a local project or organization logo', () => {
 })
 
 test('bio covers current role, client work, APIs, delivery, and AI workflow', () => {
-  for (const paragraphs of [portfolio.home.personal.description, portfolio.home.professional.about]) {
-    const copy = paragraphs.flatMap(({ segments }) => segments.map(({ text }) => text)).join(' ')
-    for (const term of ['NGnair', 'Capytech', '5+ clients', 'Next.js', 'NestJS', 'ASP.NET Core', 'GraphQL', 'REST APIs', 'AWS', 'Cloudflare', 'Docker', 'GitHub Actions', 'Codex', 'Claude Code']) {
-      assert.ok(copy.includes(term), `${term} appears in both introductions`)
-    }
+  const copy = portfolio.bio.flatMap(({ segments }) => segments.map(({ text }) => text)).join(' ')
+  for (const term of ['NGnair', 'Capytech', '5+ clients', 'Next.js', 'NestJS', 'ASP.NET Core', 'GraphQL', 'REST APIs', 'AWS', 'Cloudflare', 'Docker', 'GitHub Actions', 'Codex', 'Claude Code']) {
+    assert.ok(copy.includes(term), `${term} appears in the introduction`)
   }
 })
 
 test('home associations render as meaningful local organization marks', () => {
-  assert.deepEqual(portfolio.home.personal.associations.map(({ name }) => name), [
+  assert.deepEqual(portfolio.associations.map(({ name }) => name), [
     'NGnair Payments',
     'Ateneo de Zamboanga University',
     'Capytech E-Learning Solutions',
   ])
-  for (const association of portfolio.home.personal.associations) {
-    assert.match(association.logo, /^\/images\/(?:associations\/[a-z0-9-]+\.(?:svg|png)|adzu_logo\.png)$/)
-    assert.equal(association.alt, association.name)
-  }
+  for (const { logo } of portfolio.associations) assert.match(logo, /^\/images\/[a-z0-9/-]+\.(?:svg|png|webp)$/)
 })
 
-test('home and professional descriptions expose accessible emphasized phrases', () => {
-  for (const paragraphs of [portfolio.home.personal.description, portfolio.home.professional.about]) {
-    assert.ok(paragraphs.length >= 2)
-    for (const paragraph of paragraphs) {
-      assert.ok(paragraph.segments.length >= 2)
-      assert.ok(paragraph.segments.every(({ text }) => typeof text === 'string' && text.length > 0))
-    }
-    assert.ok(paragraphs.flatMap(({ segments }) => segments).some(({ emphasis }) => emphasis === true))
+test('every bio paragraph has readable text and one emphasized phrase', () => {
+  for (const { segments } of portfolio.bio) {
+    assert.ok(segments.every(({ text }) => typeof text === 'string' && text.length > 0))
+    assert.ok(segments.some(({ emphasis }) => emphasis === true))
   }
 })
 
 test('all production media references are local', () => {
-  for (const path of collectMediaPaths(portfolio)) assert.match(path, /^\//)
+  const paths = collectMediaPaths(portfolio)
+  assert.ok(paths.length > 40)
+  for (const path of paths) assert.ok(existsSync(new URL(`../public${path}`, import.meta.url)), path)
 })
 
 test('recursively freezes the portfolio content domain', () => {
@@ -168,5 +162,16 @@ test('activity uses the generated GitHub contribution calendar snapshot', () => 
     assert.ok(year.contributionsByDate.every(({ level }) => Number.isInteger(level) && level >= 1 && level <= 4))
     assert.equal(typeof year.currentStreak, 'number')
     assert.equal(typeof year.longestStreak, 'number')
+  }
+})
+
+test('text on every project colour, and on its inverted buttons, is easy to read', () => {
+  const luminance = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
+    .map((value) => (value <= .03928 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4))
+    .reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index], 0)
+  for (const { slug, look } of portfolio.projects) {
+    const [light, dark] = [luminance(look.ground), luminance(look.ink)].sort((a, b) => b - a)
+    const ratio = (light + .05) / (dark + .05)
+    assert.ok(ratio >= 4.5, `${slug} is ${ratio.toFixed(2)}:1`)
   }
 })

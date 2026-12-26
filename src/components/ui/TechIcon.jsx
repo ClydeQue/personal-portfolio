@@ -1,5 +1,5 @@
-const techIconMap = {
-  React: 'experience-react', 'Next.js': 'nextdotjs', TypeScript: 'typescript', JavaScript: 'javascript',
+const logos = {
+  React: 'react', 'Next.js': 'nextdotjs', TypeScript: 'typescript', JavaScript: 'javascript', Go: 'go',
   Python: 'python', HTML: 'html', CSS: 'css', 'Tailwind CSS': 'tailwind-mark', MUI: 'mui',
   'TanStack Query': 'tanstack', 'C#': 'csharp', 'ASP.NET Core': 'dotnet', NestJS: 'nestjs', 'Node.js': 'nodejs', Express: 'express', GraphQL: 'graphql',
   PostgreSQL: 'postgre', CockroachDB: 'cockroachlabs', Supabase: 'supabase', Neon: 'neon', SQLite: 'sqlite', 'EF Core': 'dotnet',
@@ -13,16 +13,16 @@ const techIconMap = {
   'Custom Lua modules': 'lua', LazyGit: 'git', Git: 'git', Figma: 'figma', Vite: 'vite',
 }
 
-// Single-color marks can be normalized safely. Multicolor badges need their
-// internal light/dark detail, so flattening every SVG would hide their lettering.
-const monochromeIcons = new Set([
-  'react', 'experience-react', 'nextdotjs', 'mui', 'tanstack', 'dotnet', 'nestjs', 'graphql', 'express', 'cockroachlabs',
+// Single-colour logos are drawn in ink. The others keep their colours, because flattening them would hide their lettering.
+const singleColour = new Set([
+  'react', 'nextdotjs', 'go', 'mui', 'tanstack', 'dotnet', 'nestjs', 'graphql', 'express', 'cockroachlabs',
   'neon', 'sqlite', 'jsonwebtokens', 'googlecloud', 'googlecloudstorage',
   'cloudflareworkers', 'cloudflare', 'githubactions', 'vercel', 'claude', 'neovim', 'lua', 'vite',
 ])
 
-// Architecture and practices have semantic pictograms, not invented company marks.
-const practicePaths = {
+// Practices, and tools without a free logo, get a plain pictogram instead of an invented mark.
+const pictograms = {
+  Java: 'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 2v4M12 2v4',
   SQL: 'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
   Shell: 'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4',
   'GitHub CLI': 'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4',
@@ -37,18 +37,11 @@ const practicePaths = {
   'Prompt engineering': 'M3 3h18v14H8l-5 4zM7 7l3 3-3 3m6 0h4',
   'Graph Engineering': 'M5 5h.01M19 5h.01M12 12h.01M5 19h.01M19 19h.01M5 5l7 7 7-7M5 19l7-7 7 7',
   'Loop Engineering': 'M20 11a8 8 0 0 0-14-5L4 8m0-4v4h4M4 13a8 8 0 0 0 14 5l2-2m0 4v-4h-4',
-  'Product QA': 'M5 3h14v18H5zM8 12l3 3 5-6',
-  'Web development': 'M2 3h20v18H2zM2 8h20M9 11l-3 3 3 3m6-6 3 3-3 3',
-  'Cloud computing': 'M7 18a5 5 0 1 1 0-10 6 6 0 0 1 11-2 6 6 0 0 1 0 12H7',
-  'Systems architecture': 'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4',
 }
 
-export default function TechIcon({ name, label = false, focusable = true }) {
-  const icon = techIconMap[name]
-  return <span className={`tech-list__icon${monochromeIcons.has(icon) ? ' tech-list__icon--mono' : ''}${label ? ' tech-list__icon--labeled' : ''}`} role="img" aria-label={name} title={name} data-label={name} tabIndex={focusable ? 0 : undefined}>
-    {icon
-      ? <img src={`/techstack/${icon}.svg`} alt="" loading="lazy" />
-      : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={practicePaths[name] ?? practicePaths['REST APIs']} /></svg>}
-    {label && <span className="tech-list__label" aria-hidden="true">{name}</span>}
-  </span>
+export default function TechIcon({ name }) {
+  const logo = logos[name]
+  return logo
+    ? <img className={`tech-icon${singleColour.has(logo) ? ' tech-icon--mono' : ''}`} src={`/techstack/${logo}.svg`} alt="" width="22" height="22" loading="lazy" />
+    : <svg className="tech-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d={pictograms[name]} /></svg>
 }

@@ -1,5 +1,7 @@
 # Clyde portfolio design QA
 
+These are checks on the design used before the December 2026 redesign. `DESIGN.md` describes the current one.
+
 ## Voice and icon-contrast refinement (2026-09-03)
 
 - Clyde reviewed and approved the first-person writing direction before implementation. Personal/Professional Home, About, experience summaries, project contributions, writing, and supporting copy now use that voice. Technical facts, dates, shared authorship, and project boundaries remain intact. `VOICE.md` plus root `AGENTS.md` make the writing rule apply across the portfolio.

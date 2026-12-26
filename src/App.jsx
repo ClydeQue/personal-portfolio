@@ -1,52 +1,62 @@
-import { useEffect, useState } from 'react'
-import { matchRoute, subscribeToRoute } from './app/router'
-import { readPortfolioView } from './app/uiState.js'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { swapPage } from './app/pageSwap.js'
+import { matchRoute, navigate, subscribeToRoute } from './app/router.js'
 import { applyDocumentMeta, pageMeta } from './app/seo.js'
+import { readPortfolioView, writePortfolioView } from './app/uiState.js'
 import PortfolioShell from './components/shell/PortfolioShell.jsx'
-import HomePage from './pages/HomePage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
-import ProjectsPage from './pages/ProjectsPage.jsx'
-import ProjectDetailPage from './pages/ProjectDetailPage.jsx'
-import ExperiencePage from './pages/ExperiencePage.jsx'
-import CollectionPage from './pages/CollectionPage.jsx'
-import BlogPage from './pages/BlogPage.jsx'
 import BlogDetailPage from './pages/BlogDetailPage.jsx'
+import BlogPage from './pages/BlogPage.jsx'
+import CollectionPage from './pages/CollectionPage.jsx'
+import ExperiencePage from './pages/ExperiencePage.jsx'
+import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import ProjectDetailPage from './pages/ProjectDetailPage.jsx'
+import ProjectsPage from './pages/ProjectsPage.jsx'
 
-function App() {
-  const [route, setRoute] = useState(() => matchRoute(window.location.pathname))
-  const [view, setView] = useState(() => {
-    try { return readPortfolioView(window.localStorage) } catch { return 'personal' }
-  })
-
-  useEffect(() => subscribeToRoute(() => {
-    setRoute(matchRoute(window.location.pathname))
-  }), [])
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    applyDocumentMeta(pageMeta(route.path))
-  }, [route.path])
-
-  let page
-
-  if (route.name === 'home') page = <HomePage view={view} />
-  if (route.name === 'about') page = <AboutPage />
-  if (route.name === 'projects') page = <ProjectsPage />
-  if (route.name === 'projectDetail') page = <ProjectDetailPage slug={route.params.slug} />
-  if (route.name === 'experience') page = <ExperiencePage />
-  if (route.name === 'collection') page = <CollectionPage />
-  if (route.name === 'blog') page = <BlogPage />
-  if (route.name === 'blogDetail') page = <BlogDetailPage slug={route.params.slug} />
-  if (route.name === 'notFound') page = <NotFoundPage path={route.path} />
-
-  if (page) {
-    return <PortfolioShell route={route} view={view} onViewChange={setView}>
-      {page}
-    </PortfolioShell>
-  }
-
-  return <NotFoundPage path={route.path} />
+const pages = {
+  home: HomePage, about: AboutPage, projects: ProjectsPage, projectDetail: ProjectDetailPage,
+  experience: ExperiencePage, collection: CollectionPage, blog: BlogPage, blogDetail: BlogDetailPage, notFound: NotFoundPage,
 }
 
-export default App 
+const storage = () => {
+  try { return window.localStorage } catch { return undefined }
+}
+
+export default function App() {
+  const [route, setRoute] = useState(() => matchRoute(window.location.pathname))
+  const [view, setView] = useState(() => readPortfolioView(storage()))
+  const shown = useRef(route)
+  const Page = pages[route.name]
+
+  useEffect(() => {
+    window.scrollTo(0, window.history.state?.scroll ?? 0)
+    return subscribeToRoute((event) => {
+      const next = matchRoute(window.location.pathname)
+      if (next.path === shown.current.path) return
+      const previous = shown.current
+      shown.current = next
+      swapPage(previous, next, () => {
+        window.scrollTo(0, 0)
+        flushSync(() => setRoute(next))
+        window.scrollTo(0, event.state?.scroll ?? 0)
+        document.getElementById('main-content').focus({ preventScroll: true })
+      })
+    })
+  }, [])
+
+  useEffect(() => applyDocumentMeta(pageMeta(route.path)), [route.path])
+
+  const changeView = (next) => {
+    if (next === view) return
+    writePortfolioView(storage(), next)
+    setView(next)
+    window.scrollTo(0, 0)
+    if (route.name !== 'home') navigate('/')
+  }
+
+  return <PortfolioShell path={route.path} view={view} onViewChange={changeView}>
+    <Page key={route.path} path={route.path} view={view} slug={route.params.slug} />
+  </PortfolioShell>
+}

@@ -1,17 +1,15 @@
-import { navigate } from '../app/router.js'
+import Button from '../components/ui/Button.jsx'
+import PageTitle from '../components/ui/PageTitle.jsx'
 
-function NotFoundPage({ path }) {
-  return (
-    <section className="not-found-page portfolio-frame" aria-labelledby="not-found-title">
-      <p className="page-kicker">404</p>
-      <h1 id="not-found-title">That path was not found.</h1>
-      <p><code>{path}</code> is not part of this portfolio’s public route map.</p>
-      <div>
-        <button type="button" onClick={() => navigate('/')}>Home</button>
-        <button type="button" onClick={() => navigate('/projects')}>Projects</button>
+export default function NotFoundPage({ path }) {
+  return <div className="page frame">
+    <header className="page-head">
+      <PageTitle>I couldn’t find that page</PageTitle>
+      <p className="lead">There is nothing at <strong>{path}</strong>. You can head back to my projects to see the work I’ve shared.</p>
+      <div className="actions">
+        <Button href="/projects">View projects</Button>
+        <Button href="/" tone="plain">Go home</Button>
       </div>
-    </section>
-  )
+    </header>
+  </div>
 }
-
-export default NotFoundPage

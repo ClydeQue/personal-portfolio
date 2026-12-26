@@ -50,13 +50,19 @@ The existing lazy Three.js chunk can produce a build-size warning.
 
 ## Content and activity
 
-Read [AGENTS.md](AGENTS.md) and [VOICE.md](VOICE.md) before editing. Preserve
+Read [AGENTS.md](AGENTS.md), [VOICE.md](VOICE.md) and [DESIGN.md](DESIGN.md) before editing. Preserve
 verified career facts, team attribution, and the shared first-person voice.
 
 The GitHub calendar is a committed snapshot, not a live browser request.
 `npm run sync:github-activity` explicitly refreshes it using authenticated
 GitHub CLI access and writes `src/data/githubActivity.js`. Review the generated
 diff before committing. Keep credentials out of source files.
+
+## Portrait
+
+The dots of the Home portrait are generated from `public/images/profme.png`. To use a
+new photo, follow the usage lines in `scripts/portrait/landmarks.swift` (macOS only),
+then the ones in `scripts/portrait/stipple.py`.
 
 ## Publishing
 

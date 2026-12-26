@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { Flip, MOTION, ScrollTrigger, gsap, useGSAP } from '../app/motion.js'
+import ProjectTile from '../components/project/ProjectTile.jsx'
+import { tileSpans } from '../components/project/tileLayout.js'
+import PageTitle from '../components/ui/PageTitle.jsx'
 import { portfolio } from '../data/portfolio.js'
-import Icon from '../components/ui/Icon.jsx'
-import ProjectShowcaseCard from '../components/ui/ProjectShowcaseCard.jsx'
 
 const groups = [
   { id: 'all', label: 'All' },
@@ -9,32 +11,46 @@ const groups = [
   { id: 'university', label: 'University' },
   { id: 'product', label: 'Products & internship' },
 ]
+const projectsIn = (id) => portfolio.projects.filter(({ group }) => id === 'all' || group === id)
 
-function ProjectsPage() {
+export default function ProjectsPage() {
+  const grid = useRef(null)
+  const before = useRef(null)
   const [group, setGroup] = useState('all')
-  const visible = group === 'all' ? portfolio.projects : portfolio.projects.filter((project) => project.group === group)
+  const visible = projectsIn(group)
+  const spans = tileSpans(visible.length)
 
-  return (
-    <div className="projects-page portfolio-frame">
-      <header className="projects-page__intro">
-        <h1>Project Featured Showcase</h1>
-        <p>Here are some projects I’ve worked on for clients, university offices, events, and my own business. I explain what each one does, how it works, and the part I contributed.</p>
-        <div className="projects-page__socials" aria-label="Portfolio links">
-          <a href={portfolio.socials.github} aria-label="GitHub"><Icon name="github" /></a>
-          <a href={portfolio.socials.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a>
-          <a href={portfolio.socials.email} aria-label="Email"><Icon name="mail" /></a>
-        </div>
-      </header>
-      <div className="projects-page__filters" role="group" aria-label="Filter projects">
-        {groups.map(({ id, label }) => <button type="button" key={id} aria-pressed={group === id} onClick={() => setGroup(id)}>
-          {label} <span>{id === 'all' ? portfolio.projects.length : portfolio.projects.filter((project) => project.group === id).length}</span>
-        </button>)}
-      </div>
-      <section className="projects-page__grid" aria-label="Portfolio projects" aria-live="polite">
-        {visible.map((project) => <ProjectShowcaseCard project={project} key={project.slug} />)}
-      </section>
+  const choose = (id) => {
+    if (id === group) return
+    before.current = window.matchMedia(MOTION).matches ? Flip.getState(grid.current.children) : null
+    setGroup(id)
+  }
+
+  useGSAP(() => {
+    if (!before.current) return
+    const tiles = grid.current.children
+    Flip.killFlipsOf(tiles)
+    Flip.from(before.current, {
+      targets: tiles, duration: .5, simple: true,
+      onEnter: (entering) => gsap.fromTo(entering, { opacity: 0, scale: .94 }, { opacity: 1, scale: 1, duration: .35, delay: .08 }),
+      onComplete: () => ScrollTrigger.refresh(),
+    })
+  }, { dependencies: [group] })
+
+  return <div className="page frame">
+    <header className="page-head">
+      <PageTitle>Projects</PageTitle>
+      <p className="lead">Here are some projects I’ve worked on for clients, university offices, events, and my own business. I explain what each one does, how it works, and the part I contributed.</p>
+    </header>
+    <div className="choices" role="group" aria-label="Filter projects">
+      {groups.map(({ id, label }) => <button type="button" key={id} aria-pressed={group === id} onClick={() => choose(id)}>
+        {label} <span>{projectsIn(id).length}</span>
+      </button>)}
     </div>
-  )
+    <h2 className="sr-only">All projects</h2>
+    <p className="sr-only" role="status">Showing {visible.length} projects</p>
+    <div className="tiles" ref={grid}>
+      {visible.map((project, index) => <ProjectTile key={project.slug} project={project} span={spans[index]} />)}
+    </div>
+  </div>
 }
-
-export default ProjectsPage

@@ -1,86 +1,68 @@
 import { useState } from 'react'
-import { navigate } from '../app/router.js'
-import { projectBySlug, relatedProjects } from '../data/selectors.js'
 import { shareProject } from '../app/share.js'
+import ProjectScreens from '../components/project/ProjectScreens.jsx'
+import ProjectTile from '../components/project/ProjectTile.jsx'
+import { tileColors } from '../components/project/tileLayout.js'
+import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
-import ImageWithFallback from '../components/ui/ImageWithFallback.jsx'
-import ProjectCard from '../components/ui/ProjectCard.jsx'
-import ProjectPlaceholder from '../components/ui/ProjectPlaceholder.jsx'
+import Link from '../components/ui/Link.jsx'
+import PageTitle from '../components/ui/PageTitle.jsx'
+import { projectBySlug, relatedProjects } from '../data/selectors.js'
+import NotFoundPage from './NotFoundPage.jsx'
 
-function MissingProject() {
-  return (
-    <section className="project-detail__missing portfolio-frame" aria-labelledby="missing-project-title">
-      <p className="page-kicker">Project note</p>
-      <h1 id="missing-project-title">That project is not in this archive.</h1>
-      <p>I couldn’t find a project at this link. You can head back to my projects to see the work I’ve shared.</p>
-      <button type="button" onClick={() => navigate('/projects')}>Return to projects <span aria-hidden="true">↗</span></button>
-    </section>
-  )
+function Gallery({ project }) {
+  if (project.placeholder) return <p>There are no public screenshots of this one yet.</p>
+  return <div className="gallery">
+    {project.gallery.map((image, index) => {
+      const alt = project.galleryAlt?.[index] ?? `${project.title} screenshot ${index + 1}`
+      return <Link key={image} href={image}><img src={image} alt={alt} loading="lazy" /></Link>
+    })}
+  </div>
 }
 
-function ProjectDetailPage({ slug }) {
+export default function ProjectDetailPage({ slug, path }) {
   const project = projectBySlug(slug)
-  const [shareState, setShareState] = useState('')
+  const [shared, setShared] = useState('')
+  if (!project) return <NotFoundPage path={path} />
 
-  if (!project) return <MissingProject />
+  const { title, summary, notice, externalUrl, externalLabel, companyUrl, sourceUrl } = project
+  const share = async () => setShared(await shareProject({ title, text: summary, url: window.location.href }))
 
-  const handleShare = async () => {
-    const url = window.location.href
-    setShareState(await shareProject({ title: project.title, text: project.summary, url }))
-  }
-
-  return (
-    <div className="project-detail-page">
-      <div className="project-detail-page__breadcrumb portfolio-frame" aria-label="Breadcrumb">
-        <button type="button" onClick={() => navigate('/')}>Home</button><span>/</span><button type="button" onClick={() => navigate('/projects')}>Projects</button><span>/</span><strong>{project.title}</strong>
+  return <article className="case" style={tileColors(project.look)}>
+    <header className="case__band">
+      <div className="case__intro frame">
+        <Link className="back" href="/projects"><Icon name="back" />All projects</Link>
+        <PageTitle>{title}</PageTitle>
+        <p className="lead">{summary}</p>
+        {notice && <p className="case__notice">{notice}</p>}
+        <div className="actions">
+          {externalUrl && <Button href={externalUrl} icon="open">Visit the site</Button>}
+          {companyUrl && <Button href={companyUrl} icon="open">{externalLabel}</Button>}
+          {sourceUrl && <Button href={sourceUrl} icon="github" tone={externalUrl ? 'plain' : 'solid'}>View source</Button>}
+          <Button icon="share" tone="plain" onClick={share}>Share</Button>
+          <span role="status">{shared}</span>
+        </div>
       </div>
-      <article className="project-detail-page__frame">
-        {project.placeholder ? <ProjectPlaceholder project={project} className="project-detail-page__cover" /> : <ImageWithFallback sources={[project.cover, ...project.gallery]} alt={`${project.title} project cover`} className="project-detail-page__cover" />}
-        <header className="project-detail-page__heading">
-          <p className="page-kicker"><i aria-hidden="true" />{project.category} · {project.period}</p>
-          <h1>{project.title}</h1>
-          <p>{project.summary}</p>
-          {project.notice && <p className="project-notice" role="note"><i aria-hidden="true" />{project.notice}</p>}
-          <div className="project-detail-page__actions">
-            {project.externalUrl && <a href={project.externalUrl} target="_blank" rel="noreferrer"><Icon name="arrow" size={16} />Visit project</a>}
-            {project.companyUrl && <a href={project.companyUrl} target="_blank" rel="noreferrer"><Icon name="arrow" size={16} />{project.externalLabel ?? 'Visit company'}</a>}
-            {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noreferrer"><Icon name="github" size={16} />View source</a>}
-            <a href="mailto:kennethque101@gmail.com?subject=Project%20discussion"><Icon name="calendar" size={16} />Schedule a call</a>
-            <button type="button" onClick={handleShare}><Icon name="share" size={16} />Share project</button>
-          </div>
-          {shareState && <p className="project-detail-page__share" role="status">{shareState}</p>}
-        </header>
+      <div className="frame"><ProjectScreens project={project} alt={project.placeholder ? '' : `${title} main screen`} eager /></div>
+    </header>
 
-        <dl className="project-detail-page__metadata" aria-label={`${project.title} metadata`}>
-          <div><dt className="page-kicker">Role</dt><dd>{project.role}</dd></div>
-          <div><dt className="page-kicker">Organization</dt><dd className="project-detail-page__client">{project.logo && <img className="project-detail-page__company-logo" src={project.logo} alt="" data-project={project.slug} />}<span>{project.company ?? 'Personal / school project'}</span></dd></div>
-          <div><dt className="page-kicker">Timeline</dt><dd>{project.period}</dd></div>
-          <div><dt className="page-kicker">Links</dt><dd className="project-detail-page__links">{project.externalUrl && <a href={project.externalUrl} target="_blank" rel="noreferrer">Live site ↗</a>}{project.companyUrl && <a href={project.companyUrl} target="_blank" rel="noreferrer">Facebook page ↗</a>}{project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noreferrer">Source code ↗</a>}{!project.externalUrl && !project.companyUrl && !project.sourceUrl && <span>Private system</span>}</dd></div>
-        </dl>
-
-        <section className="project-detail-page__delivery" aria-label={`${project.title} contribution and stack`}>
-          <div><p className="page-kicker">What I built</p><ul className="project-detail-page__points">{project.responsibilities.map((responsibility) => <li key={responsibility}>{responsibility}</li>)}</ul></div>
-          <div><p className="page-kicker">Stack</p><ul className="project-detail-page__tags">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></div>
-        </section>
-
-        <section className="project-detail-page__editorial" aria-label={`${project.title} case study and related projects`}>
-          <div className="project-detail-page__description">
-            <header><p className="page-kicker">Case study</p><h2>How it works</h2></header>
-            {project.bodySections.map((section) => <section key={section.heading}><h3>{section.heading}</h3><ul className="project-detail-page__points">{section.points.map((point) => <li key={point}>{point}</li>)}</ul></section>)}
-            {project.placeholder ? <section className="project-detail-page__gallery"><h3>Project visuals</h3><p>Application screenshots are coming soon.</p></section> : <section className={`project-detail-page__gallery${project.galleryLabel ? ' project-detail-page__gallery--design' : ''}`} aria-labelledby="project-gallery-title">
-              <div><p className="page-kicker">{project.galleryLabel ?? 'Screenshots'}</p><h3 id="project-gallery-title">Inside the work</h3></div>
-              <div>{project.gallery.map((image, index) => <a href={image} target="_blank" rel="noreferrer" key={image} aria-label={`Open ${project.galleryAlt?.[index] ?? `${project.title} screenshot ${index + 1}`} full size`}><ImageWithFallback sources={[image, project.cover]} alt={project.galleryAlt?.[index] ?? `${project.title} screenshot ${index + 1}`} loading="lazy" /></a>)}</div>
-            </section>}
-          </div>
-          <aside className="project-detail-page__related" aria-labelledby="related-projects-title">
-            <header><p className="page-kicker">Continue exploring</p><h2 id="related-projects-title">Other projects</h2></header>
-            <div>{relatedProjects(project.slug, 2).map((related) => <ProjectCard project={related} key={related.slug} />)}</div>
-            <button type="button" onClick={() => navigate('/projects')}>See more</button>
-          </aside>
-        </section>
-      </article>
+    <div className="case__body frame">
+      <dl className="facts">
+        <div><dt>My role</dt><dd>{project.role}</dd></div>
+        <div><dt>Made for</dt><dd>{project.company}</dd></div>
+        <div><dt>When</dt><dd>{project.period}</dd></div>
+        <div><dt>Built with</dt><dd>{project.technologies.join(', ')}</dd></div>
+      </dl>
+      <section><h2>What I built</h2><ul>{project.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul></section>
+      {project.bodySections.map(({ heading, points }) => <section key={heading}>
+        <h2>{heading}</h2><ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
+      </section>)}
+      <section className="case__gallery"><h2>{project.galleryLabel ?? 'Screenshots'}</h2><Gallery project={project} /></section>
     </div>
-  )
-}
 
-export default ProjectDetailPage
+    <aside className="section frame" aria-labelledby="next-title">
+      <h2 id="next-title">More projects</h2>
+      <div className="tiles">{relatedProjects(slug).map((related) => <ProjectTile key={related.slug} project={related} />)}</div>
+    </aside>
+  </article>
+}
