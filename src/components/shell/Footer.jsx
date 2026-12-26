@@ -1,9 +1,10 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { optional } from '../../app/optional.js'
 import { portfolio } from '../../data/portfolio.js'
 import Mark from '../brand/Mark.jsx'
 import Button from '../ui/Button.jsx'
 
-const MarkModel = lazy(() => import('../brand/MarkModel.jsx'))
+const MarkModel = optional(() => import('../brand/MarkModel.jsx'))
 
 // The flat logo is there from the start. The solid one loads when the visitor gets close to it.
 function PlayableMark() {

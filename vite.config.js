@@ -13,8 +13,14 @@ function seo() {
   return {
     name: 'portfolio-seo',
     configResolved(config) { outDir = config.build.outDir },
-    transformIndexHtml(html, context) {
-      return html.replace(SEO_MARKER, renderHead(pageMeta(context.originalUrl?.split('?')[0] || '/')))
+    transformIndexHtml(html, { originalUrl, bundle = {} }) {
+      // Home opens with the particle figure, so its files load next to the page instead of after it.
+      // They sit inside the part of the head that closeBundle replaces, so no other page gets them.
+      const figure = Object.values(bundle).find(({ name }) => name === 'ParticlePortrait')
+      const files = figure ? [figure.fileName, ...figure.imports].filter((file) => !html.includes(file)) : []
+      const links = files.map((file) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/${file}" />`)
+      const head = renderHead(pageMeta(originalUrl?.split('?')[0] || '/'))
+      return html.replace(SEO_MARKER, head.replace('</title>', ['</title>', ...links].join('\n    ')))
     },
     async closeBundle() {
       const template = await readFile(join(outDir, 'index.html'), 'utf8')
