@@ -487,24 +487,16 @@ const experiencePhases = [
 
 const education = {
   school: 'Ateneo de Zamboanga University', degree: 'Bachelor of Science in Computer Science', period: 'Aug 2022–Present',
-  logo: '/images/adzu_logo.png', href: 'https://adzu.edu.ph/',
-  summary: 'I’m studying Computer Science and building my skills in web development, cloud computing, and systems architecture through coursework and projects.',
+  logo: '/images/adzu-logo.webp', href: 'https://adzu.edu.ph/',
+  summary:'I’m studying Computer Science and building my skills in web development, cloud computing, and systems architecture through coursework and projects.',
 }
 
-const collection = {
-  allCategory: { id: 'all', name: 'All resources', description: 'Browse the complete local collection.' },
-  categories: [
-    { id: 'ai-development', name: 'AI & Development', description: 'QA sandbox reference notes.' },
-    { id: 'learning-references', name: 'Learning & References', description: 'Multi-office architecture notes.' },
-    { id: 'tools-libraries', name: 'Tools & Libraries', description: 'React server-state and interface documentation.' },
-  ],
-  resources: [
-    { id: 'scorm-package-testing', name: 'SCORM package testing', description: 'A local QA sandbox approach for testing SCORM packages exported from Articulate 360.', categoryId: 'ai-development', source: 'Portfolio case-study note', destination: '/blog/capytech-scorm-qa-sandbox', actionLabel: 'Open case study', tags: ['SCORM', 'C#', 'ASP.NET Core', 'SQLite'] },
-    { id: 'multi-office-reporting', name: 'Multi-office reporting', description: 'Patterns for consolidating submissions and visibility across six offices with role-specific views.', categoryId: 'learning-references', source: 'Portfolio case-study note', destination: '/blog/sdu-multi-office-dashboard', actionLabel: 'Open case study', tags: ['reporting', 'roles', 'SDG alignment', 'dashboard'] },
-    { id: 'tanstack-query', name: 'TanStack Query', description: 'A client-side data-fetching library used in portfolio projects for server-state workflows.', categoryId: 'tools-libraries', source: 'Official documentation', destination: 'https://tanstack.com/query/latest', actionLabel: 'Open documentation', tags: ['React', 'Next.js', 'data fetching'] },
-    { id: 'figma-first-interface-work', name: 'Figma-first interface work', description: 'A design-to-implementation workflow used for the LeoRentACar client website.', categoryId: 'tools-libraries', source: 'Official documentation', destination: 'https://help.figma.com/hc/en-us', actionLabel: 'Open documentation', tags: ['Figma', 'Tailwind CSS', 'responsive design'] },
-  ],
-}
+const collection = [
+  { name: 'SCORM package testing', description: 'A local QA sandbox approach for testing SCORM packages exported from Articulate 360.', source: 'My case study', destination: '/blog/capytech-scorm-qa-sandbox', tags: ['SCORM', 'C#', 'ASP.NET Core', 'SQLite'] },
+  { name: 'Multi-office reporting', description: 'Patterns for consolidating submissions and visibility across six offices with role-specific views.', source: 'My case study', destination: '/blog/sdu-multi-office-dashboard', tags: ['Reporting', 'Roles', 'SDG alignment', 'Dashboard'] },
+  { name: 'TanStack Query', description: 'A client-side data-fetching library I use in my projects for server-state workflows.', source: 'Official documentation', destination: 'https://tanstack.com/query/latest', tags: ['React', 'Next.js', 'Data fetching'] },
+  { name: 'Figma-first interface work', description: 'The design-to-implementation workflow I used for the LeoRentACar client website.', source: 'Official documentation', destination: 'https://help.figma.com/hc/en-us', tags: ['Figma', 'Tailwind CSS', 'Responsive design'] },
+]
 
 const posts = [
   {
@@ -529,19 +521,45 @@ const posts = [
   },
 ]
 
-const activity = githubActivity
+const bio = [
+  { segments: [
+    { text: 'I started as a full-stack developer and now work as a ' },
+    { text: 'software engineer at NGnair', emphasis: true },
+    { text: ' and a system developer at Ateneo de Zamboanga University. I like being part of an engineering team where I can contribute and keep learning. In summer 2026, I interned at Capytech as a Solutions Developer.' },
+  ] },
+  { segments: [
+    { text: 'I’ve worked with ' },
+    { text: '5+ clients', emphasis: true },
+    { text: ' on booking websites, content management systems, inventory systems, and POS integrations with thermal printers. My work includes ' },
+    { text: 'Next.js, NestJS, ASP.NET Core, Go, GraphQL, and REST APIs', emphasis: true },
+    { text: '. I’ve also worked on microservices and microfrontends, and I use AWS, Cloudflare, Docker, and GitHub Actions for delivery.' },
+  ] },
+  { segments: [
+    { text: 'I use ' },
+    { text: 'Codex and Claude Code', emphasis: true },
+    { text: ' in my agentic AI coding workflow. I still review the code and test what I build.' },
+  ] },
+]
+
+const associations = [
+  { name: 'NGnair Payments', logo: '/images/associations/ngnair.svg', href: 'https://ngnair.com/' },
+  { name: 'Ateneo de Zamboanga University', logo: '/images/adzu-logo.webp', href: 'https://adzu.edu.ph/' },
+  { name: 'Capytech E-Learning Solutions', logo: '/images/associations/capytech.png', href: 'https://capytech.com/en/' },
+]
 
 const recognition = [
-  { title: 'Weaveable', label: 'Build with AI Hackathon 2026', detail: '1st Runner-Up; frontend developer and project co-lead.' },
-  { title: 'Anyam', label: 'CHED-DOT Tourism Startup Challenge 2025', detail: 'Region IX Winner and National Qualifier; project co-lead.' },
-  { title: 'Capytech', label: 'Capytech E-Learning Solutions', detail: 'Best Intern award, 2026.' },
+  { award: '1st Runner-Up', event: 'Build with AI Hackathon 2026', detail: 'With Weaveable. I was the frontend developer and project co-lead.' },
+  { award: 'Region IX Winner and National Qualifier', event: 'CHED-DOT Tourism Startup Challenge 2025', detail: 'With Anyam. I was the project co-lead.' },
+  { award: 'Best Intern', event: 'Capytech E-Learning Solutions, 2026', detail: 'During my Solutions Developer internship.' },
 ]
 
 export const portfolio = deepFreeze({
   identity: {
-    name: 'Kenneth Clyde Que', shortName: 'Clyde Que', initials: 'CQ',
-    role: 'Software engineer, product builder, and interface designer', portrait: '/images/profme.webp', brandMark: '/images/brand/clyde-mark.png',
+    name: 'Kenneth Clyde Que', shortName: 'Clyde Que', portrait: '/images/profme.webp',
+    role: 'Software engineer, product builder, and interface designer',
+    statement: 'I build web applications and business systems that make everyday work easier.',
   },
+  resume: '/portfolio/KennethClydeQue_Resume.pdf',
   navigation: [
     { label: 'About', path: '/about' }, { label: 'Projects', path: '/projects' },
     { label: 'Experience', path: '/experience' }, { label: 'Collection', path: '/collection' },
@@ -549,60 +567,7 @@ export const portfolio = deepFreeze({
   socials: {
     github: 'https://github.com/ClydeQue', linkedin: 'https://www.linkedin.com/in/kenneth-que/', email: 'mailto:kennethque101@gmail.com',
   },
-  home: {
-    personal: {
-      eyebrow: 'Software engineer / product builder', title: 'Clyde Que', greeting: 'I’m', displayName: 'CLYDE',
-      statement: 'I build web applications and business systems that make everyday work easier.',
-      associations: [
-        { name: 'NGnair Payments', logo: '/images/associations/ngnair.svg', alt: 'NGnair Payments', href: 'https://ngnair.com/' },
-        { name: 'Ateneo de Zamboanga University', logo: '/images/adzu_logo.png', alt: 'Ateneo de Zamboanga University', href: 'https://adzu.edu.ph/' },
-        { name: 'Capytech E-Learning Solutions', logo: '/images/associations/capytech.png', alt: 'Capytech E-Learning Solutions', href: 'https://capytech.com/en/' },
-      ],
-      techGroups: personalTechGroups,
-      description: [
-        { segments: [
-          { text: 'I started as a full-stack developer and now work as a ' },
-          { text: 'software engineer at NGnair', emphasis: true },
-          { text: ' and a system developer at Ateneo de Zamboanga University. I like being part of an engineering team where I can contribute and keep learning. In summer 2026, I interned at Capytech as a Solutions Developer.' },
-        ] },
-        { segments: [
-          { text: 'I’ve worked with ' },
-          { text: '5+ clients', emphasis: true },
-          { text: ' on booking websites, content management systems, inventory systems, and POS integrations with thermal printers. My work includes ' },
-          { text: 'Next.js, NestJS, ASP.NET Core, Go, GraphQL, and REST APIs', emphasis: true },
-          { text: '. I’ve also worked on microservices and microfrontends, and I use AWS, Cloudflare, Docker, and GitHub Actions for delivery.' },
-        ] },
-        { segments: [
-          { text: 'I use ' },
-          { text: 'Codex and Claude Code', emphasis: true },
-          { text: ' in my agentic AI coding workflow. I still review the code and test what I build.' },
-        ] },
-      ],
-      recognitionLabel: 'Recognition from project work and hackathons',
-    },
-    professional: {
-      title: 'Kenneth Clyde Que',
-      techGroups: professionalTechGroups,
-      about: [
-        { segments: [
-          { text: 'Hi, I’m Clyde. I started as a full-stack developer and now work as a ' },
-          { text: 'software engineer at NGnair', emphasis: true },
-          { text: ' and a system developer at Ateneo de Zamboanga University. I like contributing to an engineering team and learning from the people I work with. In summer 2026, I interned at Capytech as a Solutions Developer.' },
-        ] },
-        { segments: [
-          { text: 'I’ve worked with ' },
-          { text: '5+ clients', emphasis: true },
-          { text: ' on booking websites, content management systems, inventory systems, and POS integrations with thermal printers. I work with ' },
-          { text: 'Next.js, NestJS, ASP.NET Core, Go, GraphQL, and REST APIs', emphasis: true },
-          { text: '. I’ve also worked on microservices and microfrontends, and I use AWS, Cloudflare, Docker, and GitHub Actions for delivery.' },
-        ] },
-        { segments: [
-          { text: 'I use ' },
-          { text: 'Codex and Claude Code', emphasis: true },
-          { text: ' in my agentic AI coding workflow. I still review the code and test what I build.' },
-        ] },
-      ],
-    },
-  },
-  projects, experiencePhases, education, collection, posts, activity, recognition,
+  projects: projects.map((project) => ({ ...project, look: projectLooks[project.slug] })),
+  bio, associations, techGroups, experiencePhases, education, collection, posts, recognition,
+  activity: githubActivity,
 })

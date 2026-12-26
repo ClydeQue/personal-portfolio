@@ -3,7 +3,7 @@ import Link from './Link.jsx'
 
 export function Recognition() {
   return <ul className="awards">
-    {portfolio.recognition.map(({ title, label, detail }) => <li key={title}><h3>{title}</h3><p><strong>{label}</strong> {detail}</p></li>)}
+    {portfolio.recognition.map(({ award, event, detail }) => <li key={award}><h3>{award}</h3><p><strong>{event}</strong> {detail}</p></li>)}
   </ul>
 }
 

@@ -1,46 +1,40 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFileSync, readdirSync } from 'node:fs'
 
-const readSource = (path) => readFile(new URL(path, import.meta.url), 'utf8')
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const sources = (directory) => readdirSync(new URL(`../${directory}`, import.meta.url), { recursive: true })
+  .filter((name) => /\.jsx?$/.test(name)).map((name) => [name, read(`${directory}/${name}`)])
 
-test('the view switch is shared across routes and selecting another route returns Home', async () => {
-  const [menu, shell, header, pages, shellStyles] = await Promise.all([
-    readSource('../src/components/shell/MobileMenu.jsx'),
-    readSource('../src/components/shell/PortfolioShell.jsx'),
-    readSource('../src/components/shell/Header.jsx'),
-    readSource('../src/styles/pages.css'),
-    readSource('../src/styles/shell.css'),
-  ])
-
-  assert.match(menu, /function MobileMenu\(\{ open, view,/)
-  assert.doesNotMatch(menu, /route\.name === 'home'/)
-  assert.match(menu, /onClose\(\)/)
-  assert.match(shell, /<MobileMenu open=\{ui\.menuOpen\} view=\{selectedView\}/)
-  assert.match(shell, /shouldNavigateHomeForViewChange\(route\.name, selectedView, normalized\)/)
-  assert.match(header, /<div className="portfolio-view-switch" aria-label="Portfolio view">/)
+test('the view switch is in the header and the menu, and a new choice on another route returns Home', () => {
+  const header = read('src/components/shell/Header.jsx')
+  assert.equal(header.match(/<ViewSwitch /g).length, 2)
   assert.doesNotMatch(header, /route\.name === 'home'/)
-  assert.match(pages, /\.projects-page__intro h1 \{[^}]*font-weight: 700;[^}]*letter-spacing: -1\.6px;[^}]*line-height: 80px;/)
-  assert.match(shellStyles, /\.portfolio-cursor i \{[^}]*background: #858585;[^}]*border: 0;/)
-  assert.match(shellStyles, /\.portfolio-cursor b \{[^}]*background: #858585;[^}]*border: 0;/)
+  const app = read('src/App.jsx')
+  assert.match(app, /if \(next === view\) return/)
+  assert.match(app, /if \(route\.name !== 'home'\) navigate\('\/'\)/)
 })
 
-test('the ambient canvas cancels animation frames while hidden and resumes when visible', async () => {
-  const source = await readSource('../src/components/shell/AmbientCanvas.jsx')
-
-  assert.match(source, /const stop = \(\) => \{\s*if \(frame !== undefined\) window\.cancelAnimationFrame\(frame\)/)
-  assert.match(source, /const visibility = \(\) => \{\s*if \(document\.hidden\) stop\(\)\s*else start\(\)/)
-  assert.match(source, /if \(!document\.hidden\) start\(\)/)
+test('the menu is a native dialog, so Escape, focus and the page behind it are handled', () => {
+  const header = read('src/components/shell/Header.jsx')
+  assert.match(header, /<dialog className="menu"/)
+  assert.match(header, /showModal\(\)/)
+  assert.match(header, />Menu<\/button>/)
 })
 
-test('source-fidelity corrections keep collection controls compact and dark arrows white', async () => {
-  const [pages, shell] = await Promise.all([
-    readSource('../src/styles/pages.css'),
-    readSource('../src/styles/shell.css'),
-  ])
+test('every animation is skipped for visitors who ask for less motion', () => {
+  const animated = sources('src').filter(([, source]) => /gsap\.(from|to|fromTo|timeline|quickTo)\(/.test(source))
+  assert.ok(animated.length >= 8)
+  for (const [name, source] of animated) assert.match(source, /\bMOTION\b/, `${name} must check MOTION`)
+})
 
-  assert.match(pages, /\.collection-page__source > p:not\(\.page-kicker\) \{[^}]*font-size: 11px;[^}]*line-height: 1\.45;/)
-  assert.match(pages, /\.home-page--professional \{[^}]*background: #fff;/)
-  assert.match(pages, /\.project-detail-page__actions a:first-child img \{[^}]*filter: none;/)
-  assert.match(shell, /\.portfolio-header__schedule img \{[^}]*filter: none;/)
+test('the portrait stops drawing when it is off screen or left alone', () => {
+  const source = read('src/components/portrait/ParticlePortrait.jsx')
+  assert.match(source, /new IntersectionObserver/)
+  assert.match(source, /else sleep\(\)/)
+  assert.match(source, /if \(!awake && uniform\.uIdle\.value < \.004\) gsap\.ticker\.remove\(frame\)/)
+})
+
+test('styles never animate every property at once', () => {
+  for (const name of readdirSync(new URL('../src/styles', import.meta.url))) assert.doesNotMatch(read(`src/styles/${name}`), /transition:\s*all/)
 })

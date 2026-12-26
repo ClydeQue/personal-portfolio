@@ -4,7 +4,7 @@ import { portfolio } from '../../data/portfolio.js'
 import Button from '../ui/Button.jsx'
 import Link from '../ui/Link.jsx'
 import ProjectScreens from './ProjectScreens.jsx'
-import { tileColors } from './ProjectTile.jsx'
+import { tileColors } from './tileLayout.js'
 
 // Four client systems, one at a time. Each panel stops under the header and the next one slides over it.
 export default function FeaturedWork() {

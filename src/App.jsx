@@ -49,6 +49,7 @@ export default function App() {
   useEffect(() => applyDocumentMeta(pageMeta(route.path)), [route.path])
 
   const changeView = (next) => {
+    if (next === view) return
     writePortfolioView(storage(), next)
     setView(next)
     window.scrollTo(0, 0)

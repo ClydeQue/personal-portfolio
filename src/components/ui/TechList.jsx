@@ -7,8 +7,8 @@ export default function TechList() {
   const list = useRef(null)
   useGSAP(() => {
     gsap.matchMedia().add(`${MOTION} and (min-width: 800px)`, () => {
-      gsap.utils.toArray('.tech-list__items').forEach((items, index) => gsap.fromTo(items, { x: index % 2 ? -36 : 60 }, {
-        x: 0, ease: 'none', scrollTrigger: { trigger: items, start: 'top bottom', end: 'top 45%', scrub: .8 },
+      gsap.utils.toArray('.tech-list__items').forEach((items, index) => gsap.fromTo(items, { x: index % 2 ? -48 : 80 }, {
+        x: 0, ease: 'none', scrollTrigger: { trigger: items, start: 'top bottom', end: 'top 70%', scrub: .5 },
       }))
     })
   }, { scope: list })

@@ -48,12 +48,14 @@ const vertexShader = `
     p.xy += normalize(fromTap + vec2(.001)) * wave * .2;
     p.z += wave * .4;
 
+    // The photo is cut off at the chest. Its last dots shrink away, so a turn never shows a straight edge.
+    float hem = mix(smoothstep(0., .4, position.y + ${(HEIGHT / 2).toFixed(3)}), 1., travel);
     vec4 view = modelViewMatrix * vec4(p, 1.);
     gl_Position = projectionMatrix * view;
-    vSize = (2. * mix(aRadius, uMarkRadius, travel) * uPixels + influence * .5) * uRatio * (${CAMERA.toFixed(2)} / -view.z);
+    vSize = (2. * mix(aRadius, uMarkRadius, travel) * hem * uPixels + influence * .5) * uRatio * (${CAMERA.toFixed(2)} / -view.z);
     gl_PointSize = vSize + 2.;
     vColor = mix(mix(vec3(.086, .071, .114), vec3(1.), aWhite), aHue, smoothstep(.25, .75, travel));
-    vAlpha = arrival;
+    vAlpha = arrival * hem;
   }
 `
 
@@ -241,13 +243,13 @@ export default function ParticlePortrait({ alt, pose }) {
     }
 
     measure()
-    scroll.changed = wake
     if (motion.matches) gsap.to(uniform.uGather, { value: 1, duration: 1.6, ease: 'power2.out' })
     else uniform.uGather.value = 1
     wake()
     resize.observe(canvas)
     viewport.observe(canvas)
     motion.addEventListener('change', settle)
+    window.addEventListener('scroll', wake, { passive: true })
     stage.addEventListener('pointermove', onMove, { passive: true })
     stage.addEventListener('pointerleave', onLeave)
     stage.addEventListener('pointercancel', onLeave)
@@ -255,11 +257,11 @@ export default function ParticlePortrait({ alt, pose }) {
 
     return () => {
       sleep()
-      scroll.changed = undefined
       gsap.killTweensOf([uniform.uGather, uniform.uRipple, uniform.uForce])
       resize.disconnect()
       viewport.disconnect()
       motion.removeEventListener('change', settle)
+      window.removeEventListener('scroll', wake)
       stage.removeEventListener('pointermove', onMove)
       stage.removeEventListener('pointerleave', onLeave)
       stage.removeEventListener('pointercancel', onLeave)

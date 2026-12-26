@@ -7,8 +7,8 @@ export default function PageTitle({ children, ...props }) {
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
       SplitText.create(title.current, {
-        type: 'lines', mask: 'lines', autoSplit: true,
-        onSplit: ({ lines }) => gsap.from(lines, { yPercent: 105, duration: .8, stagger: .09 }),
+        type: 'lines', mask: 'lines', linesClass: 'title-line', autoSplit: true,
+        onSplit: ({ lines }) => gsap.from(lines, { yPercent: 120, duration: .8, stagger: .09 }),
       })
     })
   }, { scope: title })

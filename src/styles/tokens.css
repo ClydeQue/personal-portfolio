@@ -1,11 +1,50 @@
-@font-face { font-family: 'Geist Sans'; src: url('/fonts/geist-sans.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
-@font-face { font-family: 'Geist Mono'; src: url('/fonts/geist-mono.woff2') format('woff2'); font-display: swap; font-weight: 100 900; }
+@font-face {
+  font-family: Gabarito;
+  src: url('/fonts/gabarito.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Arial at Gabarito's width and height, so the text does not jump when the font arrives. */
+@font-face {
+  font-family: 'Gabarito fallback';
+  src: local('Arial');
+  size-adjust: 97.8%;
+  ascent-override: 96.1%;
+  descent-override: 26.6%;
+  line-gap-override: 0%;
+}
 
 :root {
-  --paper: #f8f8f8; --ink: #383838; --ink-strong: #424242;
-  --accent: #1342ff; --rule: #d5d5d5; --muted: #6b7280;
-  --canvas: 1074px; --nav-height: 66px;
-  --font-sans: 'Geist Sans', Arial, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
-  --cursor-x: -24px; --cursor-y: -24px;
+  /* Orange, cyan, magenta and violet come from the mark. Everything else is ink on white. */
+  --orange: #ff9c30;
+  --cyan: #04dff8;
+  --magenta: #ff1ffd;
+  --violet: #a208ff;
+  --ink: #16121d;
+  --ink-2: #57525f;
+  --ink-3: #6e6878;
+  --line: #e4e1e8;
+  --soft: #f5f3f7;
+  --white: #fff;
+
+  --font: Gabarito, 'Gabarito fallback', system-ui, sans-serif;
+  --display: clamp(3.25rem, 1.3rem + 6.6vw, 6rem);
+  --title: clamp(2.75rem, 1.3rem + 5vw, 5rem);
+  --heading: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+  --subheading: clamp(1.375rem, 1.2rem + .7vw, 1.75rem);
+  --lead: clamp(1.1875rem, 1.05rem + .6vw, 1.5rem);
+
+  --gutter: clamp(20px, 4.6vw, 64px);
+  --header: 76px;
+  --gap: clamp(14px, 1.5vw, 20px);
+  --tile-radius: clamp(22px, 2.4vw, 32px);
+  --media-radius: 14px;
+
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+}
+
+@media (max-width: 700px) {
+  :root { --header: 64px; }
 }

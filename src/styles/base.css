@@ -1,11 +1,70 @@
-*, *::before, *::after { box-sizing: border-box; }
-html { overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
-body { min-width: 320px; margin: 0; background: var(--paper); color: var(--ink); }
-button, a, input, textarea { font: inherit; }
-button { color: inherit; cursor: pointer; }
-a { color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-html { scroll-padding-top: calc(var(--nav-height) + 24px); }
-img { display: block; max-width: 100%; }
-@media (pointer: coarse) { button, a { min-width: 44px; min-height: 44px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+html {
+  color: var(--ink);
+  background: var(--white);
+  font-family: var(--font);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--ink-3) transparent;
+}
+
+body { font-size: 1.0625rem; line-height: 1.6; }
+img, svg, canvas { display: block; }
+img { max-width: 100%; height: auto; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+
+h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: var(--title); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+h2 { font-size: var(--heading); font-weight: 700; line-height: 1.06; letter-spacing: -.026em; }
+h3 { font-size: var(--subheading); font-weight: 700; line-height: 1.16; letter-spacing: -.016em; }
+p, li, dd { text-wrap: pretty; }
+strong { font-weight: 600; }
+
+a { color: inherit; text-decoration-thickness: .09em; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+main { overflow-x: clip; }
+main:focus-visible { outline: 0; }
+::selection { color: var(--ink); background: var(--orange); }
+
+.frame { width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; }
+.page { padding-bottom: clamp(4rem, 8vw, 7rem); }
+.page-head { display: grid; justify-items: start; gap: 1.5rem; padding-block: clamp(3rem, 7vw, 6rem) clamp(2.25rem, 4vw, 3.5rem); }
+.section { padding-block: clamp(4.5rem, 9vw, 8.5rem) 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+
+.lead { max-width: 40em; color: var(--ink-2); font-size: var(--lead); line-height: 1.45; }
+.lead strong { color: var(--ink); }
+h2 + .lead, .section-head + .lead { margin-top: 1.25rem; }
+.prose { max-width: 66ch; }
+.prose > * + * { margin-top: 1.25em; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  padding: .75rem 1.25rem;
+  border-radius: 99px;
+  color: var(--white);
+  background: var(--ink);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Changing pages: a quick cross-fade, while an opened project's screenshot travels to its new place. */
+::view-transition-group(*) { animation-duration: .24s; }
+::view-transition-group(cover) { animation-duration: .5s; animation-timing-function: var(--ease-in-out); }
+::view-transition-old(cover), ::view-transition-new(cover) { height: 100%; object-fit: cover; object-position: top; }
+/* The rising title is clipped line by line. This keeps the tails of g, j and y inside the clip. */
+.title-line-mask { margin-bottom: -.16em; padding-bottom: .16em; }

@@ -1,28 +1,7 @@
 import { useRef, useState } from 'react'
 import { MOTION, gsap, useGSAP } from '../../app/motion.js'
 import { portfolio } from '../../data/portfolio.js'
-
-const DAY = 86_400_000
-const monthName = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
-const longDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
-const plural = (count, word) => `${count.toLocaleString('en-US')} ${word}${count === 1 ? '' : 's'}`
-
-// One column per week, Sunday first, like GitHub's own calendar.
-export function yearGrid({ year, contributionsByDate }) {
-  const byDate = new Map(contributionsByDate.map((day) => [day.date, day]))
-  const first = Date.UTC(year, 0, 1)
-  const offset = new Date(first).getUTCDay()
-  const days = Array.from({ length: (Date.UTC(year + 1, 0, 1) - first) / DAY }, (_, index) => {
-    const date = new Date(first + index * DAY)
-    const { contributions = 0, level = 0 } = byDate.get(date.toISOString().slice(0, 10)) ?? {}
-    return { level, week: Math.floor((index + offset) / 7) + 1, weekday: (index + offset) % 7 + 1, label: `${longDate.format(date)}: ${plural(contributions, 'contribution')}` }
-  })
-  const months = Array.from({ length: 12 }, (_, month) => {
-    const start = Date.UTC(year, month, 1)
-    return { name: monthName.format(start), week: Math.floor(((start - first) / DAY + offset) / 7) + 1 }
-  })
-  return { days, months }
-}
+import { formatDate, plural, yearGrid } from '../../data/yearGrid.js'
 
 // A year of work as a halftone: the busier the day, the bigger the dot.
 export default function ActivityHeatmap() {
@@ -53,6 +32,6 @@ export default function ActivityHeatmap() {
     <div className="activity__days" role="img" aria-label={`Contribution calendar for ${year}`}>
       {days.map(({ level, week, weekday, label }, index) => <i key={index} data-level={level} title={label} style={{ gridColumn: week, gridRow: weekday, '--week': week }} />)}
     </div>
-    <p className="activity__note">Bigger dots are busier days. Updated {longDate.format(new Date(snapshotDate))}.</p>
+    <p className="activity__note">Bigger dots are busier days. Updated {formatDate(snapshotDate)}.</p>
   </section>
 }

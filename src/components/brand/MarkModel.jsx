@@ -5,7 +5,7 @@ import { markBox, markPieces } from './mark.js'
 
 const DEPTH = 58
 // Where each piece goes when the mark comes apart: x, y, z, then its turn around x and y.
-const apart = { orange: [-74, 14, 40, .3, -.7], cyan: [58, 62, -30, -.5, .6], magenta: [62, -58, 30, .6, .5], violet: [-6, 0, 150, .2, -1.1] }
+const apart = { orange: [-74, 14, 40, .3, -.7], cyan: [58, 62, -30, -.5, .6], magenta: [62, -58, 30, .6, .5], violet: [58, 2, 120, .3, -.3] }
 
 function solid({ color, path }) {
   const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path')
