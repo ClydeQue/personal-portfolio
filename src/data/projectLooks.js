@@ -1,7 +1,7 @@
 // How each project appears: its client's own colours, and which screenshots stand in its tile.
 // `tall` marks a second screenshot taken on an upright tablet. `centred` keeps the middle when a tile crops the first one.
 export const projectLooks = {
-  ims: { ground: '#1f3b61', ink: '#ffffff', main: '/images/ims2.webp', second: '/images/ims3.webp' },
+  ims: { ground: '#2c5596', ink: '#ffffff', main: '/images/ims2.webp', second: '/images/ims3.webp' },
   'court-avenue': { ground: '#d0f02c', ink: '#16121d', main: '/images/courtavenue1.webp', second: '/images/courtavenue2.webp', centred: true },
   casadelentes: { ground: '#f3b4c9', ink: '#16121d', main: '/images/casadelentes1.webp', second: '/images/casadelentes2.webp' },
   'receipt-booth': { ground: '#1b1a1d', ink: '#ffffff', main: '/images/receipt-booth1.webp', second: '/images/receipt-booth3.webp', tall: true, centred: true },

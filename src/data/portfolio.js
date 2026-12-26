@@ -336,7 +336,7 @@ const projects = [
     relatedSlugs: ['social-development-unit', 'easy-queue'],
   },
   {
-    slug: 'social-development-unit', group: 'university', title: 'Social Development Unit', period: 'Sept–Dec 2025', category: 'Full-stack platform',
+    slug: 'social-development-unit', group: 'university', title: 'Social Development Unit', period: 'Sep–Dec 2025', category: 'Full-stack platform',
     company: 'Ateneo de Zamboanga University · Social Development Unit', logo: '/images/sdu-logo-white.webp',
     summary: 'A centralized project-monitoring and reporting platform for six university offices.',
     role: 'Full-stack developer and project manager',
@@ -357,7 +357,7 @@ const projects = [
         'Projects are tagged by SDG alignment, and reports export to PDF.',
       ] },
       { heading: 'My role', points: [
-        'Full-stack developer and project manager, Sept to Dec 2025.',
+        'Full-stack developer and project manager, Sep to Dec 2025.',
         'Built the office workflows, reporting views, and the Express services behind them.',
       ] },
     ],
@@ -459,7 +459,7 @@ const experiencePhases = [
     skills: ['Next.js', 'NestJS', 'Go', 'React', 'PostgreSQL'],
   },
   {
-    organization: 'NGnair Payments', role: 'Software Engineer · AI Automation', period: 'Jul 2026–Present',
+    organization: 'NGnair Payments', role: 'Software Engineer\u00a0· AI Automation', period: 'Jul 2026–Present',
     location: 'Wyoming, USA · Remote',
     summary: 'I work on frontend development, QA, and AI-assisted automation for payment products across microservices and microfrontends. I refactored about 45% of one payments microfrontend repository and built Next.js interfaces with Apollo GraphQL for merchant onboarding and access workflows. I also build Playwright regression checks and Python QA scripts, trace staging issues from the interface down to the services, and verify the fixes.',
     skills: ['Next.js', 'TypeScript', 'GraphQL', 'Python', 'QA & regression', 'AI automation', 'Microfrontends'],

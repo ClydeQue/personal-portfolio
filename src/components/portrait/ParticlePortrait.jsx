@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { MOTION, gsap } from '../../app/motion.js'
-import Mark from '../brand/Mark.jsx'
 import { markBox, markPieces } from '../brand/mark.js'
 import { hilbert, portraitPose, readPortrait } from './portrait.js'
 import { portraitSize } from './portraitPoints.js'
@@ -128,8 +127,7 @@ export default function ParticlePortrait({ alt, pose }) {
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' })
     } catch {
-      host.current.dataset.failed = ''
-      return undefined
+      return undefined // Without WebGL the name still stands on plain orange.
     }
 
     const { geometry, markRadius } = createDots()
@@ -276,6 +274,6 @@ export default function ParticlePortrait({ alt, pose }) {
     <span className="sr-only">{alt}</span>
     <canvas ref={canvasRef} aria-hidden="true" />
     <i className="particle-portrait__face" />
-    <i className="particle-portrait__mark"><Mark /></i>
+    <i className="particle-portrait__mark" />
   </div>
 }
