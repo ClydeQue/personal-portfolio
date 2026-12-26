@@ -34,7 +34,7 @@ const techGroups = (page) => [...page.querySelectorAll('.tech-list section')].ma
 test('personal home introduces Clyde, his resume and four client systems', async () => {
   const page = await renderHome('personal')
 
-  assert.match(page.querySelector('h1').textContent, /Clyde Que/)
+  assert.equal(page.querySelector('h1').textContent, 'I’m Clyde Que') // Screen readers hear this as one line.
   assert.ok([...page.querySelectorAll('strong')].some((phrase) => phrase.textContent === 'software engineer at NGnair'))
   assert.match(page.body.textContent, /GraphQL, and REST APIs/)
   assert.match(page.querySelector(`a[href="${RESUME}"]`).textContent, /View resume/)
