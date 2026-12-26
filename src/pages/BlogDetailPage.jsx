@@ -9,7 +9,7 @@ export default function BlogDetailPage({ slug, path }) {
   const post = postBySlug(slug)
   if (!post) return <NotFoundPage path={path} />
 
-  return <article className="page frame blog-detail-page">
+  return <article className="page blog-detail-page">
     <header className="page-head">
       <Link className="back" href="/blog"><Icon name="back" />Back to writing</Link>
       <PageTitle>{post.title}</PageTitle>

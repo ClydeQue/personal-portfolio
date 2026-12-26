@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-view="personal">
   <head>
     <meta charset="UTF-8" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0f0c14" />
+    <!-- Before the first paint, so a visitor who chose the light Professional view never sees a dark flash. -->
+    <script>try { if (localStorage.getItem('portfolio-view') === 'professional') document.documentElement.dataset.view = 'professional' } catch { /* Storage is blocked. */ }</script>
     <meta name="author" content="Kenneth Clyde Que" />
     <!-- seo:head (filled per route by the seo plugin in vite.config.js) -->
 

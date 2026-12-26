@@ -2,7 +2,6 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { portfolio } from '../../data/portfolio.js'
 import Mark from '../brand/Mark.jsx'
 import Button from '../ui/Button.jsx'
-import Link from '../ui/Link.jsx'
 
 const MarkModel = lazy(() => import('../brand/MarkModel.jsx'))
 
@@ -29,9 +28,9 @@ function PlayableMark() {
 }
 
 export default function Footer() {
-  const { identity, socials, resume } = portfolio
-  return <footer className="footer">
-    <section className="contact frame" aria-labelledby="contact-title">
+  const { identity, socials } = portfolio
+  return <footer>
+    <section className="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Have a project or a role in mind?</h2>
         <p>Tell me what the work looks like today and what you want to make easier.</p>
@@ -42,15 +41,6 @@ export default function Footer() {
       </div>
       <PlayableMark />
     </section>
-    <div className="footer__links frame">
-      <span>© {new Date().getFullYear()} {identity.name}</span>
-      <nav aria-label="More">
-        <Link href="/blog">Writing</Link>
-        <Link href="/collection">Collection</Link>
-        <Link href={resume}>Resume</Link>
-        <Link href={socials.github}>GitHub</Link>
-        <Link href={socials.linkedin}>LinkedIn</Link>
-      </nav>
-    </div>
+    <p className="copyright">© {new Date().getFullYear()} {identity.name}</p>
   </footer>
 }

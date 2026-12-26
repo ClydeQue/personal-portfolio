@@ -2,7 +2,7 @@
 
 html {
   color: var(--ink);
-  background: var(--white);
+  background: var(--ground);
   font-family: var(--font);
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
@@ -10,33 +10,32 @@ html {
 }
 
 body { font-size: 1.0625rem; line-height: 1.6; }
+#root { overflow-x: clip; }
 img, svg, canvas { display: block; }
 img { max-width: 100%; height: auto; }
 ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 
 h1, h2, h3 { text-wrap: balance; }
-h1 { font-size: var(--title); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
-h2 { font-size: var(--heading); font-weight: 700; line-height: 1.06; letter-spacing: -.026em; }
-h3 { font-size: var(--subheading); font-weight: 700; line-height: 1.16; letter-spacing: -.016em; }
+h1 { font-size: var(--title); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; }
+h2 { font-size: var(--heading); font-weight: 700; line-height: 1.1; letter-spacing: -.022em; }
+h3 { font-size: var(--subheading); font-weight: 700; line-height: 1.2; letter-spacing: -.012em; }
 p, li, dd { text-wrap: pretty; }
 strong { font-weight: 600; }
 
 a { color: inherit; text-decoration-thickness: .09em; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-main { overflow-x: clip; }
 main:focus-visible, dialog:focus-visible { outline: 0; }
-::selection { color: var(--ink); background: var(--orange); }
+::selection { color: var(--black); background: var(--orange); }
 
-.frame { width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; }
-.page { padding-bottom: clamp(4rem, 8vw, 7rem); }
-.page-head { display: grid; justify-items: start; gap: 1.5rem; padding-block: clamp(3rem, 7vw, 6rem) clamp(2.25rem, 4vw, 3.5rem); }
-.section { padding-block: clamp(4.5rem, 9vw, 8.5rem) 0; }
-.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.page { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.page-head { display: grid; justify-items: start; gap: 1.25rem; padding-bottom: clamp(2.25rem, 4vw, 3.25rem); }
+.section { padding-top: clamp(4.5rem, 8vw, 7rem); }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
 
-.lead { max-width: 40em; color: var(--ink-2); font-size: var(--lead); line-height: 1.45; }
+.lead { max-width: 40em; color: var(--ink-2); font-size: var(--lead); line-height: 1.5; }
 .lead strong { color: var(--ink); }
-h2 + .lead, .section-head + .lead { margin-top: 1.25rem; }
+h2 + .lead, .section-head + .lead { margin-top: 1rem; }
 .prose { max-width: 66ch; }
 .prose > * + * { margin-top: 1.25em; }
 
@@ -56,15 +55,22 @@ h2 + .lead, .section-head + .lead { margin-top: 1.25rem; }
   left: 12px;
   padding: .75rem 1.25rem;
   border-radius: 99px;
-  color: var(--white);
+  color: var(--ground);
   background: var(--ink);
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
 
-/* Changing pages: a quick cross-fade, while an opened project's screenshot travels to its new place. */
+/* Changing pages: a quick cross-fade beside a still sidebar, while an opened project's screenshot travels. */
 ::view-transition-group(*) { animation-duration: .24s; }
 ::view-transition-group(cover) { animation-duration: .5s; animation-timing-function: var(--ease-in-out); }
 ::view-transition-old(cover), ::view-transition-new(cover) { height: 100%; object-fit: cover; object-position: top; }
-/* The rising title is clipped line by line. This keeps the tails of g, j and y inside the clip. */
-.title-line-mask { margin-bottom: -.16em; padding-bottom: .16em; }
+::view-transition-old(sidebar) { display: none; }
+::view-transition-new(sidebar) { animation: none; }
+
+/* Changing the light: pageSwap.js grows or shrinks the light page as a circle around the switch. */
+[data-lights]::view-transition-old(root), [data-lights]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+[data-lights='off']::view-transition-old(root) { z-index: 1; }
+
+/* The rising title is clipped line by line. This keeps the tails of g, j and y, and the last letter, inside the clip. */
+.title-line-mask { margin: 0 -.06em -.16em 0; padding: 0 .06em .16em 0; }

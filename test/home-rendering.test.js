@@ -51,7 +51,25 @@ test('professional home reads as a resume without exposing a location', async ()
   for (const phrase of ['software engineer at NGnair', 'Tech stack', 'Codex CLI', 'Codex and Claude Code']) assert.ok(text.includes(phrase), phrase)
   assert.match(page.querySelector(`a[href="${RESUME}"]`).textContent, /View resume/)
   assert.equal(page.querySelectorAll('.role').length, 4)
-  assert.equal(page.querySelectorAll('.tile').length, 4)
+  assert.equal(page.querySelector('.hero img').getAttribute('src'), portfolio.identity.portrait)
+  assert.deepEqual([...page.querySelectorAll('.entries a')].map((link) => link.textContent), portfolio.projects.slice(0, 6).map(({ title }) => title))
+})
+
+test('personal home shows the particle figure and never his photo', async () => {
+  const page = await renderHome('personal')
+  assert.ok(page.querySelector('.hero__frame'))
+  assert.equal(page.querySelector(`.hero img, img[src="${portfolio.identity.portrait}"]`), null)
+})
+
+test('the sidebar and the phone menu carry the same links and mark the open page', async () => {
+  const page = await render('/src/components/shell/Sidebar.jsx', { path: '/projects/ims', view: 'professional' })
+  const places = [page.querySelector('.sidebar__body'), page.querySelector('dialog.menu')]
+  for (const place of places) {
+    assert.deepEqual([...place.querySelectorAll('.nav a')].map((link) => link.textContent), ['Home', 'Projects', 'Experience', 'About', 'Writing', 'Collection'])
+    assert.deepEqual([...place.querySelectorAll('[aria-current="page"]')].map((link) => link.textContent), ['Projects'])
+    assert.equal(place.querySelector('.view-switch [aria-pressed="true"]').textContent, 'Professional')
+    for (const href of [portfolio.socials.email, portfolio.socials.github, portfolio.socials.linkedin, RESUME]) assert.ok(place.querySelector(`a[href="${href}"]`), href)
+  }
 })
 
 test('associated organizations are keyboard-accessible links to their official sites', async () => {
@@ -77,11 +95,13 @@ test('both views list the same technology groups, each with a real icon', async 
   }
 })
 
-test('pale single-color logos render as dark shapes without flattening multicolor badges', async () => {
+test('single-color logos follow the ink of the page without flattening multicolor badges', async () => {
   const items = [...(await renderHome('personal')).querySelectorAll('.tech-list li')]
   const isInk = (name) => items.find((item) => item.textContent === name).querySelector('img').classList.contains('tech-icon--mono')
 
-  assert.match(readFileSync(new URL('../src/styles/components.css', import.meta.url), 'utf8'), /\.tech-icon--mono \{ filter: brightness\(0\); \}/)
+  const styles = readFileSync(new URL('../src/styles/components.css', import.meta.url), 'utf8')
+  assert.match(styles, /\.tech-icon--mono \{ filter: brightness\(0\); \}/)
+  assert.match(styles, /\[data-view='personal'\] :is\(\.tech-icon--mono, \.tech-icon--dark\) \{ filter: brightness\(0\) invert\(1\); \}/)
   for (const name of ['TanStack Query', 'Cloud Storage', 'React', 'Neon']) assert.ok(isInk(name), `${name} must not retain a pale foreground`)
   for (const name of ['C#', 'Codex CLI', 'TypeScript']) assert.ok(!isInk(name), `${name} must preserve its internal detail`)
 })

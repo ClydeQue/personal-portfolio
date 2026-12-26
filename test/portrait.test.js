@@ -1,21 +1,32 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createFigure, figureSize, hilbert } from '../src/components/portrait/portrait.js'
+import { createFigure, standIn } from '../src/components/portrait/portrait.js'
 
-test('the figure is an outline full of sparkles with no face in it', () => {
-  const sparkles = createFigure(120_000) // Many more than the page draws, so chance evens out.
-  assert.equal(sparkles.length, 120_000)
-  assert.ok(sparkles.every((at) => at.every((value, axis) => value >= 0 && value <= figureSize[axis])))
+const reach = (points, axis) => points.reduce((most, at) => Math.max(most, Math.abs(at[axis])), 0)
 
-  // Eyes, a nose or a mouth would leave dense and empty patches where the face would be.
-  const patches = new Array(6).fill(0)
-  for (const [x, y] of sparkles) if (x >= 310 && x < 480 && y >= 130 && y < 330) patches[Math.floor((x - 310) / 85) + 2 * Math.floor((y - 130) / 66.7)] += 1
-  assert.ok(Math.max(...patches) < 2 * Math.min(...patches), `uneven patches: ${patches}`)
+test('the figure is a head and shoulders with real depth and no face', () => {
+  const particles = createFigure(120_000) // Many more than the page draws, so chance evens out.
+  assert.equal(particles.length, 120_000)
+  const head = particles.filter(([, y]) => y > .6)
+  assert.ok(reach(particles, 0) > 2.5 * reach(head, 0), 'the shoulders are much wider than the head')
+  assert.ok(reach(head, 2) > .4, 'the head is round, not flat')
+
+  // Eyes, a nose or a mouth would make some patch of the front denser or emptier than the back.
+  const patches = new Map()
+  for (const [x, y, z] of head) {
+    if (Math.abs(x) > .36 || y < .75 || y > 1.5) continue
+    const patch = `${x > 0 ? 'right' : 'left'} ${Math.floor((y - .75) / .25)}`
+    const count = patches.get(patch) ?? [0, 0]
+    count[z > 0 ? 0 : 1] += 1
+    patches.set(patch, count)
+  }
+  assert.equal(patches.size, 6)
+  for (const [patch, [front, back]] of patches) assert.ok(front < 1.3 * back && back < 1.3 * front, `${patch}: ${front} in front, ${back} behind`)
 })
 
-test('the ordering curve visits every cell of a block once before it leaves it', () => {
-  const seen = new Set()
-  for (let x = 0; x < 32; x += 1) for (let y = 0; y < 32; y += 1) seen.add(hilbert(x, y))
-  assert.equal(seen.size, 1024)
-  assert.equal(Math.max(...seen), 1023)
+test('the figure stands exactly where the photo shows him', () => {
+  const { unit, x, y } = standIn({ x: 10, y: 20, width: 1086, height: 1449 })
+  assert.equal(Math.round(x), 10 + 540)
+  assert.equal(Math.round(y - 1.84 * unit), 20 + 165) // the top of his hair
+  assert.equal(Math.round(y - .4 * unit), 20 + 560) // his chin
 })

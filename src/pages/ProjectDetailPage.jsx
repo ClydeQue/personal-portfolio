@@ -30,7 +30,7 @@ export default function ProjectDetailPage({ slug, path }) {
 
   return <article className="case" style={tileColors(project.look)}>
     <header className="case__band">
-      <div className="case__intro frame">
+      <div className="case__intro">
         <Link className="back" href="/projects"><Icon name="back" />All projects</Link>
         <PageTitle>{title}</PageTitle>
         <p className="lead">{summary}</p>
@@ -43,10 +43,10 @@ export default function ProjectDetailPage({ slug, path }) {
           <span role="status">{shared}</span>
         </div>
       </div>
-      <div className="frame"><ProjectScreens project={project} alt={project.placeholder ? '' : `${title} main screen`} eager /></div>
+      <ProjectScreens project={project} alt={project.placeholder ? '' : `${title} main screen`} eager />
     </header>
 
-    <div className="case__body frame">
+    <div className="case__body">
       <dl className="facts">
         <div><dt>My role</dt><dd>{project.role}</dd></div>
         <div><dt>Made for</dt><dd>{project.company}</dd></div>
@@ -60,7 +60,7 @@ export default function ProjectDetailPage({ slug, path }) {
       <section className="case__gallery"><h2>{project.galleryLabel ?? 'Screenshots'}</h2><Gallery project={project} /></section>
     </div>
 
-    <aside className="section frame" aria-labelledby="next-title">
+    <aside className="section" aria-labelledby="next-title">
       <h2 id="next-title">More projects</h2>
       <div className="tiles">{relatedProjects(slug).map((related) => <ProjectTile key={related.slug} project={related} />)}</div>
     </aside>

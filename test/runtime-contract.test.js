@@ -108,6 +108,6 @@ test('Experience shows the roles, recognition, education, and activity', () => {
 
 test('writing entries open their local case-study route without a provisional reading-time claim', () => {
   const source = read('src/components/ui/PostList.jsx')
-  assert.match(source, /href=\{`\/blog\/\$\{slug\}`\}/)
+  assert.match(source, /href: `\/blog\/\$\{slug\}`/)
   assert.doesNotMatch(source, /readingTime/)
 })

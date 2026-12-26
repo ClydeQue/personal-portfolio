@@ -1,11 +1,9 @@
-import { Suspense, lazy, useRef } from 'react'
-import { setGround } from '../app/ground.js'
-import { MOTION, ScrollTrigger, gsap, useGSAP } from '../app/motion.js'
+import { Suspense, lazy, useEffect, useRef } from 'react'
 import FeaturedWork from '../components/project/FeaturedWork.jsx'
-import ProjectTile from '../components/project/ProjectTile.jsx'
 import ActivityHeatmap from '../components/ui/ActivityHeatmap.jsx'
 import Button from '../components/ui/Button.jsx'
 import { Education, Recognition } from '../components/ui/Credentials.jsx'
+import Entries from '../components/ui/Entries.jsx'
 import Link from '../components/ui/Link.jsx'
 import PageTitle from '../components/ui/PageTitle.jsx'
 import RichText from '../components/ui/RichText.jsx'
@@ -14,66 +12,54 @@ import TechList from '../components/ui/TechList.jsx'
 import { portfolio } from '../data/portfolio.js'
 
 const ParticlePortrait = lazy(() => import('../components/portrait/ParticlePortrait.jsx'))
-const { identity, resume, socials, bio, associations, projects } = portfolio
+const { identity, resume, bio, associations, projects, experiencePhases } = portfolio
 
-// Clyde's outline stands on orange in sparkles. Scrolling sends them off to form the mark on white,
-// next to the paragraph that says where Clyde works.
-function Opening() {
-  const root = useRef(null)
-  const pose = useRef({ morph: 0 })
+// Both views open with the same person in the same place: loose particles in the dark, or his photo in the light.
+function PersonalHero() {
+  const frame = useRef(null)
+  useEffect(() => { new Image().src = identity.portrait }, []) // So the photo is there when the light goes on.
 
-  useGSAP(() => {
-    gsap.matchMedia().add({ moving: `${MOTION} and (min-height: 600px)`, any: 'all' }, ({ conditions }) => {
-      if (conditions.moving) {
-        const timeline = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: '.opening__track', start: 'top top', end: 'bottom bottom', scrub: .6 },
-          onUpdate: () => setGround(timeline.progress() < .56),
-        })
-        timeline
-          .to(pose.current, { morph: 1, duration: .66 }, .14)
-          .to('.opening__ground', { opacity: 0, duration: .34 }, .24)
-          .set({}, {}, 1)
-        setGround(true)
-      } else {
-        ScrollTrigger.create({ trigger: '.opening__track', start: 'top bottom', end: 'bottom 80', onToggle: ({ isActive }) => setGround(isActive) })
-      }
-      return () => setGround(false)
-    })
-  }, { scope: root })
-
-  return <section className="opening" ref={root} aria-labelledby="home-title">
-    <div className="opening__track">
-      <div className="opening__stage">
-        <div className="opening__ground" />
-        <Suspense><ParticlePortrait alt={`Outline of ${identity.name} filled with sparkles`} pose={pose} /></Suspense>
-      </div>
-      <div className="opening__cap"><div className="opening__ground" /></div>
-      <div className="opening__hello frame">
-        <PageTitle id="home-title">I’m <br />{identity.shortName}</PageTitle>
-        <p className="lead">{identity.statement}</p>
-        <div className="actions">
-          <Button href="/projects">View projects</Button>
-          <Button href={resume} icon="resume" tone="plain">View resume</Button>
-        </div>
+  return <section className="hero" aria-labelledby="home-title">
+    <div className="hero__text">
+      <PageTitle id="home-title">I’m <br />{identity.shortName}</PageTitle>
+      <p className="lead">{identity.statement}</p>
+      <div className="actions">
+        <Button href="/projects">View projects</Button>
+        <Button href={resume} icon="resume" tone="plain">View resume</Button>
       </div>
     </div>
-    <div className="opening__about frame">
-      <div>
-        <p className="statement"><RichText paragraph={bio[0]} /></p>
-        <ul className="associations" aria-label="Where I work and study">
-          {associations.map(({ name, logo, href }) => <li key={name}><Link href={href}><img src={logo} alt={name} /></Link></li>)}
-        </ul>
-        <Button href="/about" tone="plain">Read my story</Button>
+    <div className="hero__stage"><div className="hero__frame" ref={frame} /></div>
+    <Suspense><ParticlePortrait alt="A figure made of particles" frame={frame} /></Suspense>
+  </section>
+}
+
+function ProfessionalHero() {
+  return <section className="hero" aria-labelledby="home-title">
+    <div className="hero__text">
+      <PageTitle id="home-title">{identity.name}</PageTitle>
+      <p className="lead">{identity.role}</p>
+      <div className="actions">
+        <Button href={resume} icon="resume">View resume</Button>
+        <Button href="/projects" tone="plain">View projects</Button>
       </div>
+    </div>
+    <div className="hero__stage hero__stage--photo">
+      <div className="hero__frame"><img src={identity.portrait} alt={identity.name} width="1086" height="1449" fetchPriority="high" decoding="sync" /></div>
     </div>
   </section>
 }
 
 function PersonalHome() {
   return <>
-    <Opening />
-    <section className="section frame" aria-labelledby="work-title">
+    <PersonalHero />
+    <section className="intro" aria-label="About me">
+      <p className="intro__text"><RichText paragraph={bio[0]} /></p>
+      <ul className="associations" aria-label="Where I work and study">
+        {associations.map(({ name, logo, href }) => <li key={name}><Link href={href}><img src={logo} alt={name} /></Link></li>)}
+      </ul>
+      <Button href="/about" tone="plain">Read my story</Button>
+    </section>
+    <section className="section" aria-labelledby="work-title">
       <div className="section-head">
         <h2 id="work-title">Selected work</h2>
         <Button href="/projects" tone="plain">See all {projects.length} projects</Button>
@@ -81,34 +67,31 @@ function PersonalHome() {
       <p className="lead"><RichText paragraph={bio[1]} /></p>
       <FeaturedWork />
     </section>
-    <section className="section frame" aria-labelledby="stack-title">
+    <section className="section" aria-labelledby="career-title">
+      <div className="section-head">
+        <h2 id="career-title">Work experience</h2>
+        <Button href="/experience" tone="plain">See what I did</Button>
+      </div>
+      <ol className="career">
+        {experiencePhases.map(({ organization, role, period }) => <li key={organization}><h3>{role}</h3><p>{organization}</p><p>{period}</p></li>)}
+      </ol>
+    </section>
+    <section className="section" aria-labelledby="stack-title">
       <h2 id="stack-title">What I work with</h2>
       <p className="lead"><RichText paragraph={bio[2]} /></p>
       <TechList />
     </section>
-    <section className="section frame" aria-labelledby="recognition-title">
+    <section className="section" aria-labelledby="recognition-title">
       <h2 id="recognition-title">Recognition</h2>
       <Recognition />
     </section>
-    <div className="section frame"><ActivityHeatmap /></div>
+    <div className="section"><ActivityHeatmap /></div>
   </>
 }
 
 function ProfessionalHome() {
-  return <div className="resume frame">
-    <header className="resume__head">
-      <img src={identity.portrait} alt={identity.name} width="1086" height="1449" fetchPriority="high" />
-      <div>
-        <PageTitle>{identity.name}</PageTitle>
-        <p className="lead">{identity.role}</p>
-        <div className="actions">
-          <Button href={resume} icon="resume">View resume</Button>
-          <Button href={socials.email} icon="mail" tone="plain">Email me</Button>
-          <Button href={socials.github} icon="github" tone="plain">GitHub</Button>
-          <Button href={socials.linkedin} icon="linkedin" tone="plain">LinkedIn</Button>
-        </div>
-      </div>
-    </header>
+  return <div className="resume">
+    <ProfessionalHero />
     <section aria-labelledby="resume-about">
       <h2 id="resume-about">About</h2>
       <div className="prose">{bio.map((paragraph, index) => <p key={index}><RichText paragraph={paragraph} /></p>)}</div>
@@ -118,11 +101,11 @@ function ProfessionalHome() {
       <Roles />
     </section>
     <section aria-labelledby="resume-projects">
-      <h2 id="resume-projects">Recent projects</h2>
-      <div>
-        <div className="tiles">{projects.slice(0, 4).map((project) => <ProjectTile key={project.slug} project={project} />)}</div>
+      <div className="section-head">
+        <h2 id="resume-projects">Projects</h2>
         <Button href="/projects" tone="plain">See all {projects.length} projects</Button>
       </div>
+      <Entries items={projects.slice(0, 6).map(({ slug, title, summary, period, look }) => ({ title, href: `/projects/${slug}`, text: summary, note: period, color: look.ground }))} />
     </section>
     <section aria-labelledby="resume-stack">
       <h2 id="resume-stack">Tech stack</h2>
