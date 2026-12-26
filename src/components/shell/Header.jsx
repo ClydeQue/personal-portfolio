@@ -21,6 +21,10 @@ function Navigation({ path, onClick, ...props }) {
 
 export default function Header({ path, view, onViewChange }) {
   const menu = useRef(null)
+  const open = () => {
+    menu.current.showModal()
+    menu.current.focus() // Safari would otherwise draw a focus ring around the logo.
+  }
   const close = () => menu.current.close()
   const email = <Button href={portfolio.socials.email} icon="mail">Email me</Button>
 
@@ -30,10 +34,10 @@ export default function Header({ path, view, onViewChange }) {
       <Navigation className="header__nav" path={path} />
       <ViewSwitch view={view} onChange={onViewChange} />
       {email}
-      <button className="button button--plain header__menu" type="button" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>Menu</button>
+      <button className="button button--plain header__menu" type="button" aria-haspopup="dialog" onClick={open}>Menu</button>
     </div>
 
-    <dialog className="menu" ref={menu} aria-label="Menu">
+    <dialog className="menu" ref={menu} tabIndex={-1} aria-label="Menu">
       <div className="menu__top">
         <Brand onClick={close} />
         <Button icon="close" tone="plain" onClick={close}>Close</Button>
