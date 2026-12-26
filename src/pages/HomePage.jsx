@@ -51,7 +51,7 @@ function Opening() {
       </div>
       <div className="opening__cap"><div className="opening__ground" /></div>
       <div className="opening__hello frame">
-        <PageTitle id="home-title">I’m<br />{identity.shortName}</PageTitle>
+        <PageTitle id="home-title">I’m <br />{identity.shortName}</PageTitle>
         <p className="lead">{identity.statement}</p>
         <div className="actions">
           <Button href="/projects">View projects</Button>
