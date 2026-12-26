@@ -6,7 +6,7 @@ const featurePhrases = {
   'court-avenue': ['Court and time-slot booking', 'GCash receipts with owner approval', 'Passwordless email sign-in'],
   casadelentes: ['Camera catalog and rental requests', 'Owner dashboard for rates and copy', 'Product media served from an R2 CDN'],
   'receipt-booth': ['Tablet photobooth with thermal strip printing', 'PIN-locked attendant mode for shifts and prices', 'Admin sales history that works offline'],
-  'suntastic-website': ['Product catalog from the real inventory', 'Board of real installation jobs', 'Content edited from the inventory system'],
+  'suntastic-website': ['20 solar installations with photos and system details', 'A page for every job, from homes to a municipal hall', '86 products with prices on inquiry'],
   'easy-queue': ['A separate line for every office window', 'Live ticket updates for visitors', 'Clerk counter and office admin views'],
   'adzu-vp-cafeteria': ['Inventory batches, order slips, and invoices', 'Concessionaire records and evaluations', 'Role-based staff and stall access'],
   fragscents: ['Perfume catalog with a fragrance finder', 'Owner console for stock and homepage', 'Product films served from a CDN'],
