@@ -29,10 +29,9 @@ export function matchRoute(pathname) {
   return { name: 'notFound', path, params: {} }
 }
 
-export function navigate(to, { replace = false } = {}) {
-  const path = normalizePath(to)
-  window.history[replace ? 'replaceState' : 'pushState']({}, '', path)
-  window.dispatchEvent(new PopStateEvent('popstate'))
+export function navigate(to) {
+  window.history.pushState({}, '', normalizePath(to))
+  window.dispatchEvent(new PopStateEvent('popstate', { state: {} }))
 }
 
 export function navigateFromLink(event) {
@@ -42,6 +41,13 @@ export function navigateFromLink(event) {
 }
 
 export function subscribeToRoute(listener) {
+  // Each history entry keeps its own scroll position, so Back returns to the card that was opened.
+  const remember = () => window.history.replaceState({ ...window.history.state, scroll: window.scrollY }, '')
+  window.history.scrollRestoration = 'manual'
+  window.addEventListener('scrollend', remember)
   window.addEventListener('popstate', listener)
-  return () => window.removeEventListener('popstate', listener)
+  return () => {
+    window.removeEventListener('scrollend', remember)
+    window.removeEventListener('popstate', listener)
+  }
 }

@@ -1,5 +1,6 @@
 import { githubActivity } from './githubActivity.js'
-import { personalTechGroups, professionalTechGroups } from './techStack.js'
+import { projectLooks } from './projectLooks.js'
+import { techGroups } from './techStack.js'
 
 const deepFreeze = (value) => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -225,7 +226,7 @@ const projects = [
         'React and Vite build the frontend. Nginx serves it and proxies the API.',
       ] },
     ],
-    placeholder: { eyebrow: 'Ateneo de Zamboanga University', title: 'Easy Queue', text: 'Same-day lines for every office window.' },
+    placeholder: 'Same-day lines for every office window.',
     gallery: [],
     relatedSlugs: ['adzu-vp-cafeteria', 'social-development-unit'],
   },
@@ -257,7 +258,7 @@ const projects = [
         'Money and stock writes are one transaction each, with row locks, so counts never drift.',
       ] },
     ],
-    placeholder: { eyebrow: 'Office of the VP for Administration', title: 'Cafeteria', text: 'Inventory, invoices and concessionaire records.' },
+    placeholder: 'Inventory, invoices and concessionaire records.',
     gallery: [],
     relatedSlugs: ['easy-queue', 'ims'],
   },
@@ -321,7 +322,7 @@ const projects = [
         'An optional local Python helper answers questions about the course.',
       ] },
     ],
-    placeholder: { eyebrow: 'Capytech · Internship', title: 'Project SILIP', text: 'SCORM inspection on your own desktop.' },
+    placeholder: 'SCORM inspection on your own desktop.',
     gallery: [],
     sourceUrl: 'https://github.com/ClydeQue/Project-Silip',
     relatedSlugs: ['social-development-unit', 'easy-queue'],
@@ -433,7 +434,7 @@ const projects = [
         'I helped with the controller and display interactions, including question and score handling.',
       ] },
     ],
-    cover: '/images/feud.png',
+    cover: '/images/feud.webp',
     gallery: ['/images/feud-idle-figma.webp', '/images/feud-game-figma.webp'],
     galleryLabel: 'Finished Figma screens',
     galleryAlt: ['OrSem Family Feud idle screen design', 'OrSem Family Feud round-one game board design'],
@@ -447,19 +448,19 @@ const experiencePhases = [
     organization: 'Ateneo de Zamboanga University', role: 'System Developer', period: 'Aug 2026–Present',
     location: 'Zamboanga City, Philippines',
     summary: 'I build Easy Queue, a system that lets students join campus office queues remotely and track their turn. I worked on the priority and first-come ordering in PostgreSQL, the live ticket updates, and the controls clerks use to call and serve students. I started it with Next.js and NestJS, then rebuilt it with Go and React.',
-    skills: [{ label: 'Next.js' }, { label: 'NestJS' }, { label: 'Go' }, { label: 'React' }, { label: 'PostgreSQL' }],
+    skills: ['Next.js', 'NestJS', 'Go', 'React', 'PostgreSQL'],
   },
   {
     organization: 'NGnair Payments', role: 'Software Engineer · AI Automation', period: 'Jul 2026–Present',
     location: 'Wyoming, USA · Remote',
     summary: 'I work on frontend development, QA, and AI-assisted automation for payment products across microservices and microfrontends. I refactored about 45% of one payments microfrontend repository and built Next.js interfaces with Apollo GraphQL for merchant onboarding and access workflows. I also build Playwright regression checks and Python QA scripts, trace staging issues from the interface down to the services, and verify the fixes.',
-    skills: [{ label: 'Next.js', icon: 'experience-react' }, { label: 'TypeScript', icon: 'experience-typescript' }, { label: 'GraphQL' }, { label: 'Python' }, { label: 'QA & regression' }, { label: 'AI automation' }, { label: 'Microfrontends' }],
+    skills: ['Next.js', 'TypeScript', 'GraphQL', 'Python', 'QA & regression', 'AI automation', 'Microfrontends'],
   },
   {
     organization: 'Capytech E-Learning Solutions', role: 'Solutions Developer Intern', period: 'Jun–Jul 2026',
     location: 'Zamboanga City, Philippines',
     summary: 'I built a SCORM QA sandbox so the team could inspect course packages and reproduce playback issues locally. I also developed an offline Python retrieval service and customized Moodle interfaces for corporate e-learning clients. I received the Best Intern award.',
-    skills: [{ label: 'C#' }, { label: 'ASP.NET Core' }, { label: 'Python' }, { label: 'SQLite' }, { label: 'SCORM' }],
+    skills: ['C#', 'ASP.NET Core', 'Python', 'SQLite', 'SCORM'],
   },
   {
     organization: 'JP Consulting & Services LLC', role: 'Full Stack Developer', period: 'Jun 2025–Jul 2026',
@@ -472,7 +473,7 @@ const experiencePhases = [
       period: 'June 6, 2025 to July 12, 2026',
       image: '/portfolio/Certificate_Of_Employment_Kenneth_Clyde_Que.png',
     },
-    skills: [{ label: 'JavaScript', icon: 'experience-javascript' }, { label: 'TypeScript', icon: 'experience-typescript' }, { label: 'Web development' }],
+    skills: ['JavaScript', 'TypeScript', 'Web development'],
   },
 ]
 
