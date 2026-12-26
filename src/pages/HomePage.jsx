@@ -1,4 +1,5 @@
-import { Suspense, lazy, useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
+import { optional } from '../app/optional.js'
 import FeaturedWork from '../components/project/FeaturedWork.jsx'
 import ActivityHeatmap from '../components/ui/ActivityHeatmap.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -11,7 +12,7 @@ import Roles from '../components/ui/Roles.jsx'
 import TechList from '../components/ui/TechList.jsx'
 import { portfolio } from '../data/portfolio.js'
 
-const ParticlePortrait = lazy(() => import('../components/portrait/ParticlePortrait.jsx'))
+const ParticlePortrait = optional(() => import('../components/portrait/ParticlePortrait.jsx'))
 const { identity, resume, bio, associations, projects, experiencePhases } = portfolio
 
 // Both views open with the same person in the same place: loose particles in the dark, or his photo in the light.
