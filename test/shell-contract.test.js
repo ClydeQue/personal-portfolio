@@ -28,11 +28,11 @@ test('every animation is skipped for visitors who ask for less motion', () => {
   for (const [name, source] of animated) assert.match(source, /\bMOTION\b/, `${name} must check MOTION`)
 })
 
-test('the portrait stops drawing when it is off screen or left alone', () => {
+test('the opening figure is flat and never moves or redraws by itself', () => {
   const source = read('src/components/portrait/ParticlePortrait.jsx')
-  assert.match(source, /new IntersectionObserver/)
-  assert.match(source, /else sleep\(\)/)
-  assert.match(source, /if \(!awake && uniform\.uIdle\.value < \.004\) gsap\.ticker\.remove\(frame\)/)
+  assert.match(source, /OrthographicCamera/)
+  assert.doesNotMatch(source, /rotation|uTime|repeat|yoyo/)
+  assert.match(source, /if \(!stale && scroll\.morph === uniform\.uMorph\.value\) return/)
 })
 
 test('styles never animate every property at once', () => {

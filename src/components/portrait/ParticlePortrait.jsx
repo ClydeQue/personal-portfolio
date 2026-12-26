@@ -2,25 +2,18 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { MOTION, gsap } from '../../app/motion.js'
 import { markBox, markPieces } from '../brand/mark.js'
-import { hilbert, portraitPose, readPortrait } from './portrait.js'
-import { portraitSize } from './portraitPoints.js'
+import { createFigure, figureSize, hilbert } from './portrait.js'
 
-const UNIT = 236 // photo pixels in one world unit
-const HEIGHT = portraitSize[1] / UNIT
-const CAMERA = 5.25
-const FIELD = 34
-const VISIBLE = 2 * CAMERA * Math.tan(THREE.MathUtils.degToRad(FIELD / 2))
-const MARK_DEPTH = .62
-const AWAKE = 4500 // idle sway stops after this many milliseconds without input
+const SPARKLES = 20_000
+const [WIDTH, HEIGHT] = figureSize
 
+// Lengths are in photo pixels. Everything stays on one flat plane.
 const vertexShader = `
-  attribute vec3 aMark;
+  attribute vec2 aMark;
   attribute vec3 aHue;
-  attribute float aRadius;
-  attribute float aWhite;
   attribute float aRandom;
   attribute float aOrder;
-  uniform float uTime, uIdle, uActive, uPixels, uRatio, uMorph, uGather, uRipple, uForce, uMarkRadius;
+  uniform float uMorph, uActive, uRipple, uForce, uUnit, uRatio, uMarkRadius;
   uniform vec2 uPointer, uTap;
   varying vec3 vColor;
   varying float vSize;
@@ -29,32 +22,22 @@ const vertexShader = `
   void main() {
     float start = aOrder * .28 + aRandom * .2;
     float travel = smoothstep(start, start + .52, uMorph);
-    float loose = sin(travel * 3.14159);
     float heading = aRandom * 6.2832 + travel * 2.6;
-    vec3 p = mix(position, aMark, travel);
-    p += vec3(cos(heading), sin(heading), 1.1) * loose * (.1 + aRandom * .4);
+    vec2 p = mix(position.xy, aMark, travel);
+    p += vec2(cos(heading), sin(heading)) * sin(travel * 3.14159) * (24. + aRandom * 94.);
 
-    float arrival = smoothstep(aRandom * .45, aRandom * .45 + .55, uGather);
-    p += vec3(cos(aRandom * 41.), sin(aRandom * 57.), aRandom * 2. - .6) * (1. - arrival) * 1.5;
-    p.z += sin(uTime * .0014 + aRandom * 18.) * .012 * uIdle;
+    float near = (1. - smoothstep(0., 190., distance(p, uPointer))) * uActive;
+    p += normalize(p - uPointer + .01) * near * (19. + aRandom * 24.);
 
-    float influence = (1. - smoothstep(0., .82, distance(p.xy, uPointer))) * uActive;
-    p.xy += normalize(p.xy - uPointer + vec2(.001)) * influence * (.08 + aRandom * .1);
-    p.z += influence * (.14 + aRandom * .18);
+    vec2 fromTap = p - uTap;
+    float offWave = (length(fromTap) - uRipple) / 57.;
+    p += normalize(fromTap + .01) * exp(-offWave * offWave) * uForce * 47.;
 
-    vec2 fromTap = p.xy - uTap;
-    float wave = exp(-pow((length(fromTap) - uRipple) / .24, 2.)) * uForce;
-    p.xy += normalize(fromTap + vec2(.001)) * wave * .2;
-    p.z += wave * .4;
-
-    // The photo is cut off at the chest. Its last dots shrink away, so a turn never shows a straight edge.
-    float hem = mix(smoothstep(0., .4, position.y + ${(HEIGHT / 2).toFixed(3)}), 1., travel);
-    vec4 view = modelViewMatrix * vec4(p, 1.);
-    gl_Position = projectionMatrix * view;
-    vSize = (2. * mix(aRadius, uMarkRadius, travel) * hem * uPixels + influence * .5) * uRatio * (${CAMERA.toFixed(2)} / -view.z);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 0., 1.);
+    vSize = (2. * mix(.9 + aRandom * aRandom * 2., uMarkRadius, travel) * uUnit + near) * uRatio;
     gl_PointSize = vSize + 2.;
-    vColor = mix(mix(vec3(.086, .071, .114), vec3(1.), aWhite), aHue, smoothstep(.25, .75, travel));
-    vAlpha = arrival * hem;
+    vColor = mix(vec3(1.), aHue, smoothstep(.05, .55, travel));
+    vAlpha = mix(.6 + aRandom * .4, 1., travel);
   }
 `
 
@@ -82,38 +65,32 @@ function markLattice(count) {
   for (let row = 0, y = markBox.y; y < markBox.y + markBox.height; row += 1, y += spacing * .866) {
     for (let x = markBox.x + (row % 2) * spacing / 2; x < markBox.x + markBox.width; x += spacing) {
       const piece = pieces.find(({ shape }) => pen.isPointInPath(shape, x, y))
-      if (piece) dots.push({ x: (x - centre[0]) * scale, y: (centre[1] - y) * scale, hue: piece.hue, order: hilbert(Math.round((x - markBox.x) * 3.8), Math.round((y - markBox.y) * 3.8)) })
+      if (piece) dots.push({ at: [(x - centre[0]) * scale, (y - centre[1]) * scale], hue: piece.hue, order: hilbert(Math.round((x - markBox.x) * 3.8), Math.round((y - markBox.y) * 3.8)) })
     }
   }
   return { dots: dots.sort((a, b) => a.order - b.order), radius: spacing * scale * .4 }
 }
 
-function createDots() {
-  const sets = readPortrait()
-  const total = sets.reduce((sum, { x }) => sum + x.length, 0)
-  const lattice = markLattice(total / 3)
-  const columns = { position: 3, aMark: 3, aHue: 3, aRadius: 1, aWhite: 1, aRandom: 1, aOrder: 1 }
-  const data = Object.fromEntries(Object.entries(columns).map(([name, size]) => [name, new Float32Array(total * size)]))
-  let index = 0
-  sets.forEach((set, white) => set.x.forEach((x, at) => {
-    const order = at / set.x.length
+function createSparkles() {
+  const lattice = markLattice(SPARKLES / 3)
+  const columns = { position: 3, aMark: 2, aHue: 3, aRandom: 1, aOrder: 1 }
+  const data = Object.fromEntries(Object.entries(columns).map(([name, size]) => [name, new Float32Array(SPARKLES * size)]))
+  createFigure(SPARKLES).forEach(([x, y], index) => {
+    const order = index / SPARKLES
     const target = lattice.dots[Math.floor(order * lattice.dots.length)]
-    data.position.set([(x - portraitSize[0] / 2) / UNIT, (portraitSize[1] / 2 - set.y[at]) / UNIT, (set.depth[at] - 60) / UNIT], index * 3)
-    data.aMark.set([target.x, target.y, (Math.random() - .5) * MARK_DEPTH], index * 3)
+    data.position.set([x - WIDTH / 2, y - HEIGHT / 2], index * 3)
+    data.aMark.set(target.at, index * 2)
     data.aHue.set(target.hue, index * 3)
-    data.aRadius[index] = set.radius[at] / UNIT
-    data.aWhite[index] = white
     data.aRandom[index] = Math.random()
     data.aOrder[index] = order
-    index += 1
-  }))
+  })
   const geometry = new THREE.BufferGeometry()
   for (const [name, size] of Object.entries(columns)) geometry.setAttribute(name, new THREE.BufferAttribute(data[name], size))
   return { geometry, markRadius: lattice.radius }
 }
 
-// Clyde's face in ink and white dots. `pose` is written by the page's scroll timeline:
-// `morph` moves the dots from the face to the mark, `turn` spins the figure while they travel.
+// Clyde's outline in flat sparkles. It stands still: only a pointer, a tap or the scroll moves it.
+// The page's scroll timeline writes `pose.morph`: 0 is the figure, 1 is the mark.
 export default function ParticlePortrait({ alt, pose }) {
   const host = useRef(null)
   const canvasRef = useRef(null)
@@ -121,17 +98,17 @@ export default function ParticlePortrait({ alt, pose }) {
   useEffect(() => {
     const canvas = canvasRef.current
     const stage = canvas.closest('section') ?? host.current
-    const scroll = pose?.current ?? { morph: 0, turn: 0 }
+    const scroll = pose?.current ?? { morph: 0 }
     const motion = window.matchMedia(MOTION)
     let renderer
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' })
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false })
     } catch {
       return undefined // Without WebGL the name still stands on plain orange.
     }
 
-    const { geometry, markRadius } = createDots()
-    const uniform = Object.fromEntries(['uTime', 'uIdle', 'uActive', 'uPixels', 'uRatio', 'uMorph', 'uGather', 'uRipple', 'uForce', 'uMarkRadius'].map((name) => [name, { value: 0 }]))
+    const { geometry, markRadius } = createSparkles()
+    const uniform = Object.fromEntries(['uMorph', 'uActive', 'uRipple', 'uForce', 'uUnit', 'uRatio', 'uMarkRadius'].map((name) => [name, { value: 0 }]))
     uniform.uPointer = { value: new THREE.Vector2() }
     uniform.uTap = { value: new THREE.Vector2() }
     uniform.uMarkRadius.value = markRadius
@@ -139,127 +116,82 @@ export default function ParticlePortrait({ alt, pose }) {
     const points = new THREE.Points(geometry, material)
     points.frustumCulled = false
     const scene = new THREE.Scene().add(points)
-    const camera = new THREE.PerspectiveCamera(FIELD, 1, .1, 20)
-    camera.position.z = CAMERA
+    const camera = new THREE.OrthographicCamera(0, 1, 0, 1, -1, 1)
 
-    const pointer = { active: false, x: 0, y: 0 }
-    const target = new THREE.Vector2()
     const anchors = [...host.current.querySelectorAll('i')]
     let boxes = []
-    let size = { width: 1, height: 1 }
-    let place = { x: 0, y: 0, height: 1 }
-    let yaw = 0
-    let pitch = 0
-    let last = 0
-    let awakeUntil = 0
-    let visible = true
+    let stale = true
 
-    // CSS decides where the face stands and where the mark lands. The camera follows those two boxes.
+    // CSS decides where the figure stands and where the mark lands. The sparkles follow those two boxes.
     const measure = () => {
       const frame = canvas.getBoundingClientRect()
-      size = { width: frame.width || 1, height: frame.height || 1 }
       boxes = anchors.map((anchor) => {
         const box = anchor.getBoundingClientRect()
         return { x: box.left - frame.left + box.width / 2, y: box.top - frame.top + box.height / 2, height: box.height }
       })
       uniform.uRatio.value = Math.min(window.devicePixelRatio || 1, 2)
       renderer.setPixelRatio(uniform.uRatio.value)
-      renderer.setSize(size.width, size.height, false)
-      camera.aspect = size.width / size.height
+      renderer.setSize(frame.width || 1, frame.height || 1, false)
+      camera.right = frame.width || 1
+      camera.bottom = frame.height || 1
+      camera.updateProjectionMatrix()
     }
 
+    // Runs every frame but draws only when something changed.
     const paint = () => {
-      const settled = gsap.parseEase('power1.inOut')(scroll.morph)
-      place = Object.fromEntries(['x', 'y', 'height'].map((key) => [key, gsap.utils.interpolate(boxes[0][key], boxes[1][key], settled)]))
-      camera.setViewOffset(size.width, size.height, size.width / 2 - place.x, size.height / 2 - place.y, size.width, size.height)
-      points.scale.setScalar(place.height / size.height * VISIBLE / HEIGHT)
-      points.rotation.set(pitch, yaw + scroll.turn, 0)
-      uniform.uPixels.value = place.height / HEIGHT
+      if (!stale && scroll.morph === uniform.uMorph.value) return
+      stale = false
+      const { x, y, height } = gsap.utils.interpolate(boxes[0], boxes[1], gsap.parseEase('power1.inOut')(scroll.morph))
+      uniform.uUnit.value = height / HEIGHT
       uniform.uMorph.value = scroll.morph
+      points.position.set(x, y, 0)
+      points.scale.setScalar(uniform.uUnit.value)
       renderer.render(scene, camera)
     }
+    const draw = () => { stale = true }
 
-    const frame = () => {
-      const now = performance.now()
-      const elapsed = Math.min(now - last, 100) / (1000 / 60)
-      const ease = (rate) => 1 - (1 - rate) ** elapsed
-      last = now
-      const awake = now < awakeUntil
-      uniform.uTime.value = now
-      uniform.uIdle.value += ((awake ? 1 : 0) - uniform.uIdle.value) * ease(.04)
-      uniform.uActive.value += ((pointer.active ? 1 : 0) - uniform.uActive.value) * ease(.11)
-      uniform.uPointer.value.lerp(target, ease(.14))
-      const goal = portraitPose({ time: now, pointer, idle: uniform.uIdle.value })
-      yaw += (goal.yaw - yaw) * ease(.075)
-      pitch += (goal.pitch - pitch) * ease(.075)
-      paint()
-      if (!awake && uniform.uIdle.value < .004) gsap.ticker.remove(frame)
-    }
-
-    const sleep = () => gsap.ticker.remove(frame)
-    const wake = () => {
-      if (!visible) return
-      if (!motion.matches) return paint()
-      awakeUntil = performance.now() + AWAKE
-      gsap.ticker.add(frame)
-    }
+    const pointer = uniform.uPointer.value
+    const followX = gsap.quickTo(pointer, 'x', { duration: .45, onUpdate: draw })
+    const followY = gsap.quickTo(pointer, 'y', { duration: .45, onUpdate: draw })
+    const part = gsap.quickTo(uniform.uActive, 'value', { duration: .6, onUpdate: draw })
+    let hovering = false
 
     const locate = ({ clientX, clientY }) => {
       const bounds = canvas.getBoundingClientRect()
-      const unit = place.height / HEIGHT
-      return [(clientX - bounds.left - place.x) / unit, (place.y - clientY + bounds.top) / unit]
+      return [(clientX - bounds.left - points.position.x) / uniform.uUnit.value, (clientY - bounds.top - points.position.y) / uniform.uUnit.value]
     }
     const onMove = (event) => {
       if (!motion.matches) return
       const [x, y] = locate(event)
-      if (!pointer.active) uniform.uPointer.value.set(x, y)
-      target.set(x, y)
-      Object.assign(pointer, { active: true, x: x / 1.48, y: -y / 1.88 })
-      wake()
+      followX(x, hovering ? undefined : x) // A new hover opens where the pointer is, not where it last was.
+      followY(y, hovering ? undefined : y)
+      if (!hovering) part(1)
+      hovering = true
     }
     const onLeave = () => {
-      pointer.active = false
-      wake()
+      hovering = false
+      part(0)
     }
     const onTap = (event) => {
       if (!motion.matches || event.target.closest('a, button')) return
       uniform.uTap.value.set(...locate(event))
-      gsap.fromTo(uniform.uRipple, { value: 0 }, { value: 4.2, duration: 1.2, ease: 'power2.out', overwrite: true })
+      gsap.fromTo(uniform.uRipple, { value: 0 }, { value: 990, duration: 1.2, ease: 'power2.out', overwrite: true, onUpdate: draw })
       gsap.fromTo(uniform.uForce, { value: 1 }, { value: 0, duration: 1.2, ease: 'power2.in', overwrite: true })
-      wake()
     }
 
-    const resize = new ResizeObserver(() => { measure(); wake() })
-    const viewport = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible) wake()
-      else sleep()
-    })
-    const settle = () => {
-      uniform.uGather.value = 1
-      onLeave()
-    }
-
+    const resize = new ResizeObserver(() => { measure(); draw() })
     measure()
-    if (motion.matches) gsap.to(uniform.uGather, { value: 1, duration: 1.6, ease: 'power2.out' })
-    else uniform.uGather.value = 1
-    wake()
+    gsap.ticker.add(paint)
     resize.observe(canvas)
-    viewport.observe(canvas)
-    motion.addEventListener('change', settle)
-    window.addEventListener('scroll', wake, { passive: true })
     stage.addEventListener('pointermove', onMove, { passive: true })
     stage.addEventListener('pointerleave', onLeave)
     stage.addEventListener('pointercancel', onLeave)
     stage.addEventListener('pointerdown', onTap)
 
     return () => {
-      sleep()
-      gsap.killTweensOf([uniform.uGather, uniform.uRipple, uniform.uForce])
+      gsap.ticker.remove(paint)
+      gsap.killTweensOf([pointer, uniform.uActive, uniform.uRipple, uniform.uForce])
       resize.disconnect()
-      viewport.disconnect()
-      motion.removeEventListener('change', settle)
-      window.removeEventListener('scroll', wake)
       stage.removeEventListener('pointermove', onMove)
       stage.removeEventListener('pointerleave', onLeave)
       stage.removeEventListener('pointercancel', onLeave)
@@ -273,7 +205,7 @@ export default function ParticlePortrait({ alt, pose }) {
   return <div className="particle-portrait" ref={host}>
     <span className="sr-only">{alt}</span>
     <canvas ref={canvasRef} aria-hidden="true" />
-    <i className="particle-portrait__face" />
+    <i className="particle-portrait__figure" />
     <i className="particle-portrait__mark" />
   </div>
 }

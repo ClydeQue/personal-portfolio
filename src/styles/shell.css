@@ -16,7 +16,7 @@
   .header__nav a:hover { background: rgb(22 18 29 / .07); }
 }
 .header__menu { display: none; }
-@media (max-width: 1059px) {
+@media (max-width: 1099px) {
   .header__nav { display: none; }
   .header__menu { display: inline-flex; }
 }
