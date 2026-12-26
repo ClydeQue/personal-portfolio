@@ -13,7 +13,7 @@ test('contains thirteen project case studies and two writing entries', () => {
   assert.equal(portfolio.projects.length, 13)
   assert.ok(portfolio.projects.every(({ group }) => ['client', 'university', 'product'].includes(group)))
   assert.ok(portfolio.projects.every((project) => project.placeholder || project.cover))
-  assert.deepEqual(portfolio.projects.slice(0, 3).map(({ slug }) => slug), ['ims', 'court-avenue', 'casadelentes'])
+  assert.deepEqual(portfolio.projects.slice(0, 3).map(({ slug }) => slug), ['ims', 'court-avenue', 'suntastic-website'])
   assert.equal(portfolio.projects[0].title, 'Inventory Management System')
   assert.equal(portfolio.posts.length, 2)
   assert.equal(portfolio.experiencePhases.length, 4)

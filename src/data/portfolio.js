@@ -88,6 +88,45 @@ const projects = [
     externalUrl: 'https://courtavenuezc.com', relatedSlugs: ['casadelentes', 'ims'],
   },
   {
+    slug: 'suntastic-website', group: 'client', title: 'Suntastic Zambo Website & Portfolio', period: 'Nov–Dec 2026', category: 'Client website',
+    company: 'Mi Cosas Suntastic, Zamboanga City', logo: '/images/suntastic-logo.webp',
+    summary: 'The public website and installation portfolio of Suntastic Zambo, a solar supplier and installer in Zamboanga City. It shows their real jobs with photos and system details, plus a catalog of the equipment they sell.',
+    role: 'Freelance web developer and interface designer',
+    responsibilities: [
+      'I designed and built the whole site: home, products, solar installation, our work, about, and contact.',
+      'I built the portfolio from their Facebook posts. Each job has its own page with photos and the location, plus the system details when we had them.',
+      'I connected the product pages to the catalog published from their inventory system.',
+    ],
+    technologies: ['Astro', 'Tailwind CSS', 'TypeScript', 'Cloudflare Workers', 'Cloudflare R2', 'Remotion'],
+    bodySections: [
+      { heading: 'The problem', points: [
+        'Suntastic Zambo sells and installs solar panels, inverters, and batteries.',
+        'Their work only lived on Facebook, so it was hard to show a new customer what they had done.',
+        'Goal: a fast site that shows the products and the real jobs, then sends people to contact the shop.',
+      ] },
+      { heading: 'The portfolio', points: [
+        '30 posts as of December 2026: 20 installations, 7 supply and delivery jobs, and 3 events.',
+        'The installations include homes, a school, a parish, a resort, a pharmacy, and a municipal hall in Sulu.',
+        'System sizes go from 8 kW to 36 kW. One example is Unique Progress Academy: 30 kW, grid-tied, with 73 bifacial panels.',
+        'Every post links back to the original on Facebook.',
+      ] },
+      { heading: 'Products and contact', points: [
+        '86 products in six groups: panels, inverters, batteries, mounting, breakers, and cables. Prices are on inquiry.',
+        'Every page leads to one contact page with the main office, the store, and the phone number.',
+        'The base text size is 18 px, because many of their customers are 50 and older.',
+      ] },
+      { heading: 'Architecture', points: [
+        'Astro builds most pages ahead of time, and a Cloudflare Worker serves them.',
+        'Product pages read the catalog published from the inventory system. If storage is down, they use a copy bundled with the site.',
+        'Remotion renders the looping hero video from photos of their own rooftop installations.',
+        'Search setup covers the sitemap, share images, and structured data for the business.',
+      ] },
+    ],
+    cover: '/images/suntastic-site1.webp', gallery: ['/images/suntastic-site1.webp', '/images/suntastic-site2.webp', '/images/suntastic-site3.webp', '/images/suntastic-site4.webp'],
+    galleryAlt: ['Suntastic Zambo home page with a school rooftop installation', 'Installations board with photos, locations, and system sizes', 'Job page for the 30 kW system at Unique Progress Academy', 'Products page for solar panels, inverters, and batteries'],
+    externalUrl: 'https://suntasticzc.com', relatedSlugs: ['ims', 'court-avenue'],
+  },
+  {
     slug: 'casadelentes', group: 'client', title: 'Casadelentes ZC', period: 'Sep 2026', category: 'Client booking platform',
     company: 'Casadelentes ZC, Zamboanga City',
     logo: '/images/casadelentes-mark.webp',
@@ -162,37 +201,6 @@ const projects = [
     cover: '/images/receipt-booth1.webp', gallery: ['/images/receipt-booth1.webp', '/images/receipt-booth2.webp', '/images/receipt-booth3.webp'],
     galleryAlt: ['Receipt Photobooth by Lia cover screen', 'Strip printing screen', 'Attendant sales screen'],
     relatedSlugs: ['court-avenue', 'casadelentes'],
-  },
-  {
-    slug: 'suntastic-website', group: 'client', title: 'Suntastic Zambo Website', period: 'Nov–Dec 2026', category: 'Client website',
-    company: 'Mi Cosas Suntastic, Zamboanga City', logo: '/images/suntastic-logo.webp',
-    summary: 'The public website for Suntastic Zambo, a solar supplier and installer in Zamboanga City, with a product catalog and a board of real installation jobs.',
-    role: 'Freelance web developer and interface designer',
-    responsibilities: [
-      'I designed and built the site: home, products, our work, about, and contact.',
-      'I brought in the real products from the inventory system and the installation posts from their Facebook page.',
-      'I connected the content to a website editor inside the inventory system, so the shop updates it without a code change.',
-    ],
-    technologies: ['Astro', 'Tailwind CSS', 'TypeScript', 'Cloudflare Workers', 'Remotion'],
-    bodySections: [
-      { heading: 'The problem', points: [
-        'Suntastic Zambo sells and installs solar panels, inverters, and batteries.',
-        'Their work only lived on Facebook, so it was hard to show a new customer what they had done.',
-        'Goal: a fast site that shows the products and the real jobs, then sends people to contact the shop.',
-      ] },
-      { heading: 'What is on it', points: [
-        'Product pages built from the real catalog. Prices are on inquiry.',
-        'A projects board with installations, supply jobs, and events, each with real photos.',
-        'A hero reel made from photos of their own rooftop installations.',
-      ] },
-      { heading: 'Architecture', points: [
-        'Astro builds static pages, served from Cloudflare Workers static assets.',
-        'Content is edited in the inventory system, not in this repository.',
-        'Remotion renders the looping hero video.',
-      ] },
-    ],
-    cover: '/images/suntastic-site1.webp', gallery: ['/images/suntastic-site1.webp', '/images/suntastic-site2.webp', '/images/suntastic-site3.webp'],
-    externalUrl: 'https://suntasticzc.com', relatedSlugs: ['ims', 'court-avenue'],
   },
   {
     slug: 'easy-queue', group: 'university', title: 'Easy Queue', period: 'Aug 2026–Present', category: 'Queue management system',
